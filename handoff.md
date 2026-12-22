@@ -27,7 +27,7 @@
 
 ## 四、当前已知待办
 
-- [ ] 抽屉里的「在线作品 / GitHub」外链仍是 `#`，需要填真实地址
+- [x] 抽屉里的在线作品 / GitHub 外链已接真实地址（详见表下「外链映射」）
 - [ ] 详情页 `index04`、`index05` 的配图可选补图
 - [ ] 首屏视频建议再压一次码率（当前桌面版 6.9MB）
 
@@ -36,3 +36,14 @@
 - 静态站点，无需 Node 环境
 - 本地预览：`python -m http.server 8124`
 - 部署：GitHub Pages，`main` 分支根目录
+
+## 六、外链映射
+
+| 项目 | 在线作品 | 代码 |
+| --- | --- | --- |
+| 01 同饮一河水 | `https://dongrunxi.github.io/hunghe/` | `github.com/dongrunxi/hunghe` |
+| 02 沉默的螺旋 | `https://dongrunxi.github.io/assignment3/` | `github.com/dongrunxi/assignment3` |
+| 03 软体大头照 | 站内 `#about`（首屏内体验） | 本站仓库 |
+| 04 《局外人》案卷 | `https://dongrunxi.github.io/assignment4/` | `github.com/dongrunxi/assignment4` |
+| 05 罪与罚 | `https://dongrunxi.github.io/assignment1/` | `github.com/dongrunxi/assignment1` |
+| 06 博客双版本 | `https://dongrunxi.github.io/` / `/assignment2/` | `github.com/dongrunxi` |

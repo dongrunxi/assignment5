@@ -4561,7 +4561,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
       ],
       stats: [['7', '屏内容'], ['9', '省区数据'], ['v3.13', '协作版本']],
       tags: ['ECharts', '数据新闻', '交互 H5', '三维地形'],
-      links: [['在线作品', '#'], ['GitHub', '#']],
+      links: [['在线作品', 'https://dongrunxi.github.io/hunghe/'], ['GitHub', 'https://github.com/dongrunxi/hunghe']],
       /* 星点在银河里的位置：arm 旋臂序号 / r 半径 / off 角度偏移 */
       star: { arm: 0, r: 3.8, off: -0.18 }
     },
@@ -4573,7 +4573,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
       points: [],
       stats: [['3', '个选择场景'], ['1', '个单文件'], ['3D', '互动叙事']],
       tags: ['Three.js', '互动叙事', '传播理论', '单文件'],
-      links: [['在线体验', '#'], ['GitHub', '#']],
+      links: [['在线体验', 'https://dongrunxi.github.io/assignment3/'], ['GitHub', 'https://github.com/dongrunxi/assignment3']],
       star: { arm: 1, r: 5.4, off: 0.42 }
     },
     {
@@ -4584,7 +4584,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
       points: [],
       stats: [['80×80', '细分网格'], ['12,800', '三角面'], ['4', '对齐表情']],
       tags: ['原生 WebGL', '局部形变', '阻尼弹簧', '纹理空间红晕'],
-      links: [['就在首页体验', '#']],
+      links: [['就在首页体验', '#about']],
       star: { arm: 2, r: 3.1, off: -0.5 }
     },
     {
@@ -4595,7 +4595,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
       points: [],
       stats: [['14', '页可翻幻灯片'], ['PPTX', '支持下载'], ['1', '份案卷式视觉']],
       tags: ['视觉设计', '新闻传播', '专题汇报', '网页幻灯片'],
-      links: [['在线翻页', '#'], ['GitHub', '#']],
+      links: [['在线翻页', 'https://dongrunxi.github.io/assignment4/'], ['GitHub', 'https://github.com/dongrunxi/assignment4']],
       star: { arm: 3, r: 6.2, off: 0.15 }
     },
     {
@@ -4606,7 +4606,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
       points: [],
       stats: [['127s', '讲解视频'], ['7', '内容章节'], ['1080p', '视频规格']],
       tags: ['网页设计', '视频剪辑', '文学导读', '版画氛围'],
-      links: [['在线阅读', '#'], ['GitHub', '#']],
+      links: [['在线阅读', 'https://dongrunxi.github.io/assignment1/'], ['GitHub', 'https://github.com/dongrunxi/assignment1']],
       star: { arm: 1, r: 4.4, off: 0.24 }
     },
     {
@@ -4617,7 +4617,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
       points: [],
       stats: [['2', '套独立博客'], ['1', '条自动发布流水线'], ['7', '个公开仓库']],
       tags: ['Astro', 'Jekyll', 'GitHub Actions', 'Markdown', 'RSS'],
-      links: [['Astro 博客', '#'], ['课程博客', '#'], ['GitHub', '#']],
+      links: [['Astro 博客', 'https://dongrunxi.github.io/'], ['课程博客', 'https://dongrunxi.github.io/assignment2/'], ['GitHub', 'https://github.com/dongrunxi']],
       star: { arm: 2, r: 7.0, off: 0.72 }
     }
   ];
@@ -4704,11 +4704,13 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
     }).join('') + '</div>';
     html += '<p class="wg-tags">' + p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</p>';
     html += '<div class="wg-links">' + p.links.map(function (l) {
-      return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
+      return '<a href="' + l[1] + '"' + (l[1].charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + '>' + l[0] + '</a>';
     }).join('') + '</div>';
     PANEL_BODY.innerHTML = html;
     Array.prototype.forEach.call(PANEL_BODY.querySelectorAll('a'), function (a) {
-      if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); });
+      var href = a.getAttribute('href') || '';
+      if (href === '#') { a.addEventListener('click', function (e) { e.preventDefault(); }); return; }
+      if (href.charAt(0) === '#') a.addEventListener('click', function () { setTimeout(closePanel, 0); });
     });
     PANEL_BODY.scrollTop = 0;
   }
