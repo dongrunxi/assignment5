@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 软体大头照实验室｜董润曦 · 作品集</title>
+<style>
+  :root{--red:#ff5744;--cream:#f3ece0;--bg:#0b090a;--line:rgba(243,236,224,.14);
+    --serif:"Noto Serif SC","Songti SC",serif;--mono:"Space Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--cream);font-family:var(--serif);
+    min-height:100vh;padding:0 0 96px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{width:min(100% - clamp(32px,7vw,128px),900px);margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:26px 0 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+  header a{color:rgba(243,236,224,.66);text-decoration:none}
+  header a:hover{color:var(--red)}
+  .kicker{margin-top:56px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--red)}
+  h1{font-size:clamp(30px,4.6vw,48px);font-weight:400;letter-spacing:.02em;margin:16px 0 10px;line-height:1.25}
+  .sub{color:rgba(243,236,224,.62);font-size:16px;max-width:46em}
+  .meta{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(243,236,224,.4)}
+  .desc{margin-top:34px;font-size:16px;color:rgba(243,236,224,.8);max-width:44em}
+  ul.points{margin:26px 0 0;padding:0;list-style:none;max-width:44em}
+  ul.points li{position:relative;padding-left:20px;margin-bottom:10px;color:rgba(243,236,224,.72);font-size:15px}
+  ul.points li::before{content:"—";position:absolute;left:0;color:var(--red);opacity:.8}
+  .stats{display:flex;flex-wrap:wrap;gap:44px;margin:42px 0 0;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats div{min-width:96px}
+  .stats b{display:block;font-size:32px;font-weight:400;letter-spacing:.01em}
+  .stats span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:rgba(243,236,224,.4)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+  .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,236,224,.6);
+    border:1px solid var(--line);padding:5px 10px}
+  .foot{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+  .foot a{color:var(--cream);text-decoration:none;border:1px solid rgba(243,236,224,.22);padding:10px 16px;transition:.3s}
+  .foot a:hover{background:var(--red);border-color:var(--red);color:#150a08}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="index.html">← 董润曦 · 个人作品集</a><span>03 / 06</span></header>
+  <p class="kicker">03 / WEBGL LAB</p>
+  <h1>软体大头照实验室</h1>
+  <p class="sub">一张脸、12,800 个三角面和一点阻尼弹簧</p>
+  <p class="meta">WEBGL 实验 · 软体交互　·　2026 · 本轮新作</p>
+  <p class="desc">一张透明头像、80×80 细分网格和 12,800 个三角面。拖动脸颊时局部顶点随力度衰减变形，红晕长在纹理坐标里并随皮肤一起拉伸；松手后由阻尼弹簧带回原形，四套表情共用同一轮廓，切换不跳动。</p>
+  
+  <div class="stats"><div><b>80×80</b><span>细分网格</span></div><div><b>12,800</b><span>三角面</span></div><div><b>4</b><span>对齐表情</span></div></div>
+  <div class="tags"><span>原生 WebGL</span><span>局部形变</span><span>阻尼弹簧</span><span>纹理空间红晕</span></div>
+  <div class="foot">
+    <a href="index.html">返回首页</a>
+    <a href="https://github.com/dongrunxi" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
+</body>
+</html>

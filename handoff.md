@@ -1,0 +1,38 @@
+# 交接说明（Handoff）
+
+## 一、文件职责
+
+| 文件 | 作用 | 能不能改 |
+| --- | --- | --- |
+| `index.html` | 首页全部内容与样式、脚本 | 可以，但注意内联贴图很长，别整段覆盖 |
+| `index01–06.html` | 六组作品详情页 | 可以，纯静态 |
+| `images/` | 插画与项目配图 | 换图保持同名即可 |
+| `other/video/` | 首屏与关于区的背景视频、poster | 换视频注意保留 `poster.jpg` |
+| `other/avatar/` | 3D 头像四套表情贴图 | 尺寸需保持 2048×2048 |
+
+## 二、常见改动
+
+**改项目文案**：`index.html` 里搜索 `var PROJECTS`，每条包含 `title / sub / desc / points / stats / tags / links`，改完保存即可；`index0X.html` 是独立页面，需要同步改一份。
+
+**调星图观感**：搜索 `uSize`（星点大小）、`cam.dist`（远近，默认 16.3）、`wg-core`（中心光晕强度）、`SPIN`（自转速度）。
+
+**加一组作品**：在 `PROJECTS` 里追加一条，`star` 给一个 `{arm, r, off}`（旋臂 0–3、半径 2.2–7.2），再补一个 `index0X.html`。
+
+**换首屏视频**：替换 `other/video/bg-desktop.mp4` 与 `bg-mobile.mp4`，poster 图同步换。
+
+## 三、回滚
+
+原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
+需要回到改版前，把 `.bak` 改回原名即可。
+
+## 四、当前已知待办
+
+- [ ] 抽屉里的「在线作品 / GitHub」外链仍是 `#`，需要填真实地址
+- [ ] 详情页 `index04`、`index05` 的配图可选补图
+- [ ] 首屏视频建议再压一次码率（当前桌面版 6.9MB）
+
+## 五、环境
+
+- 静态站点，无需 Node 环境
+- 本地预览：`python -m http.server 8124`
+- 部署：GitHub Pages，`main` 分支根目录
