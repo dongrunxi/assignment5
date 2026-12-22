@@ -20,6 +20,8 @@
 
 **换首屏视频**：替换 `other/video/bg-desktop.mp4` 与 `bg-mobile.mp4`，poster 图同步换。
 
+**调联系板块的夜路背景**：`index.html` 里搜 `uShift`（路面向右偏移）、`uTilt`（移动端俯仰）、`uSpeed`（按压加速）、`uTime`（流速）；车道与车流颜色在 `pick3(...)` 里的三个 `vec3`，左侧是洋红系、右侧是青蓝系。整段是无依赖的全屏片元着色器（`hyperCanvas`），WebGL 不可用时自动移除画布、回落到纯色底。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
