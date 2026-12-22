@@ -22,6 +22,8 @@
 
 **调联系板块的夜路背景**：`index.html` 里搜 `uShift`（路面向右偏移）、`uTilt`（移动端俯仰）、`uSpeed`（按压加速）、`uTime`（流速）；车道与车流颜色在 `pick3(...)` 里的三个 `vec3`，左侧是洋红系、右侧是青蓝系。整段是无依赖的全屏片元着色器（`hyperCanvas`），WebGL 不可用时自动移除画布、回落到纯色底。
 
+**调能力板块的丝线背景**：`index.html` 里搜 `threadsCanvas`。`var lines = isSmall ? 24 : 42`（线条数）、`u_line_width`（线宽，默认 6）、`u_line_blur`（柔化，默认 12）、`uDistance`（0–1 控制铺开范围，1 = 铺满整段高度）、`.skills.is-live .threadsbg{ opacity }`（整体浓淡，桌面 .42 / 移动 .5）、`uColor` 在 `gl.uniform3f(U.color, …)` 里改。垂直分布由片元着色器里的 `float y = mix(0.5, perc, spread) …` 决定，`spread = distance`，把 `distance` 调小线条会收拢成窄带；底部实时淡化由 `mix(1.0, 1.0 - 0.55 * perc, spread)` 控制。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
