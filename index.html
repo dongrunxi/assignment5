@@ -729,12 +729,12 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 /* Dome stage */
 .dome-root{
   --radius: 520px;
-  --segments-x: 35;
-  --segments-y: 35;
+  --segments-x: 21;
+  --segments-y: 21;
   --circ: calc(var(--radius) * 6.28318);
   --item-width: calc(var(--circ) / var(--segments-x) / 2);
   --item-height: calc(var(--circ) / var(--segments-y) / 2);
-  --tile-radius: clamp(8px, .85vw, 13px);
+  --tile-radius: clamp(10px, 1.05vw, 17px);
   position: relative;
   width: 100%;
   height: clamp(500px, 46vw, 620px);
@@ -786,7 +786,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 }
 .dome-tile{
   position: absolute;
-  inset: clamp(2px, .28vw, 4px);
+  inset: clamp(3px, .42vw, 7px);
   border-radius: var(--tile-radius);
   overflow: hidden;
   background-color: #171214;
@@ -825,7 +825,7 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
   position: absolute;
   left: 0;
   right: 0;
-  height: clamp(62px, 7vw, 88px);
+  height: clamp(70px, 8vw, 108px);
   z-index: 3;
   pointer-events: none;
 }
@@ -1966,11 +1966,11 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
             <h3 id="illustTitle">数智插画<span class="serif-red">课程作品</span><span class="en-dot">.</span></h3>
           </div>
           <div class="illust-side">
-            <p>海洋、窗边人物与装饰纹样，收进一颗会自己缓缓转动的球面。悬停或按住就能停下细看，每一格都来自数智插画课程的练习与成稿。</p>
-            <span class="illust-tip"><i aria-hidden="true"></i> AUTO ORBIT · 悬停暂停 · 点击作品放大</span>
+            <p>海洋、窗边人物与装饰纹样，收进一颗会自己缓缓转动的球面。鼠标停在板块里，画面不会停，会继续缓缓转动，直到一幅画落进正中才停稳；按住可拖动，每一格都来自数智插画课程的练习与成稿。</p>
+            <span class="illust-tip"><i aria-hidden="true"></i> AUTO ORBIT · 悬停续转 · 居中停稳 · 点击放大</span>
           </div>
         </div>
-        <div class="dome-root" id="illustDome" data-dome-gallery role="region" aria-label="数智插画课程作品球面画廊：可拖拽旋转，点击任意格子放大查看">
+        <div class="dome-root" id="illustDome" data-dome-gallery role="region" aria-label="数智插画课程作品球面画廊：鼠标停留时自动转到下一幅落进正中停稳，可拖拽旋转，点击任意格子放大查看">
           <div class="dome-main">
             <div class="dome-stage">
               <div class="dome-sphere" aria-hidden="true"></div>
@@ -4997,48 +4997,38 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
     ];
     for (var wi = 0; wi < WORKS.length; wi++) WORKS[wi].idx = wi;
 
-    /* --- build a spherical grid of tiles, same layout as DomeGallery (35 columns, 5 staggered rows) --- */
-    var SEGMENTS = 35;
-    var coords = [];
-    for (var c = 0; c < SEGMENTS; c++) {
-      var x = -37 + c * 2;
-      var ys = c % 2 === 0 ? [-4, -2, 0, 2, 4] : [-3, -1, 1, 3, 5];
-      for (var y = 0; y < ys.length; y++) coords.push({ x: x, y: ys[y] });
-    }
-    var used = [];
-    for (var ui = 0; ui < coords.length; ui++) used.push(WORKS[ui % WORKS.length]);
-    for (var di = 1; di < used.length; di++) {
-      if (used[di].src === used[di - 1].src) {
-        for (var dj = di + 1; dj < used.length; dj++) {
-          if (used[dj].src !== used[di].src) {
-            var swap = used[di]; used[di] = used[dj]; used[dj] = swap;
-            break;
-          }
-        }
-      }
-    }
-    var unit = 360 / SEGMENTS / 2;
+    /* --- geometry: three latitude rings of generous tiles around the sphere ---
+       SEG columns, spaced STEP = 360 / SEG apart, rows at -STEP / 0 / +STEP latitude.
+       Every column carries a tile exactly on the equator, so whenever a column reaches the
+       front its middle tile sits dead-centre — that is the spot the hover orbit settles on. */
+    var SEG = 21;
+    var STEP = 360 / SEG;          /* tile angular size = column spacing (deg) */
+    var ROWS = [-STEP, 0, STEP];  /* 21 × 3 = 63 tiles instead of 175 → larger, calmer, far less crowded */
     var allItems = [];
     var tileFrag = document.createDocumentFragment();
-    for (var ci = 0; ci < coords.length; ci++) {
-      var cc = coords[ci], art = used[ci];
-      var item = document.createElement('div');
-      item.className = 'dome-item';
-      item.style.setProperty('--offset-x', cc.x);
-      item.style.setProperty('--offset-y', cc.y);
-      item.style.setProperty('--item-size-x', 2);
-      item.style.setProperty('--item-size-y', 2);
-      var ryDeg = unit * (cc.x + 0.5), rxDeg = unit * (cc.y - 0.5);
-      item.style.setProperty('--ry', ryDeg.toFixed(3) + 'deg');
-      item.style.setProperty('--rx', rxDeg.toFixed(3) + 'deg');
-      item._ry = ryDeg; item._rx = rxDeg; item._vis = true;
-      allItems.push(item);
-      var tile = document.createElement('div');
-      tile.className = 'dome-tile';
-      tile.setAttribute('data-index', art.idx);
-      tile.style.setProperty('--img', 'url("' + art.src + '")');
-      item.appendChild(tile);
-      tileFrag.appendChild(item);
+    for (var c = 0; c < SEG; c++) {
+      var ryDeg = (c + 0.5) * STEP - 180;   /* every column centre lands on a multiple of STEP → rot.y ≡ 0 (mod STEP) centres it */
+      for (var r = 0; r < ROWS.length; r++) {
+        var rxDeg = ROWS[r];
+        /* (c + 4r) mod 9: every column shows three different works, adjacent columns never
+           repeat at the same row, and the whole arrangement only repeats after 9 columns (154°,
+           i.e. on the far side of the globe) — so no wallpaper effect in view */
+        var art = WORKS[(c + 4 * r) % WORKS.length];
+        var item = document.createElement('div');
+        item.className = 'dome-item';
+        item.style.setProperty('--item-size-x', 2);
+        item.style.setProperty('--item-size-y', 2);
+        item.style.setProperty('--ry', ryDeg.toFixed(3) + 'deg');
+        item.style.setProperty('--rx', rxDeg.toFixed(3) + 'deg');
+        item._ry = ryDeg; item._rx = rxDeg; item._vis = true;
+        allItems.push(item);
+        var tile = document.createElement('div');
+        tile.className = 'dome-tile';
+        tile.setAttribute('data-index', art.idx);
+        tile.style.setProperty('--img', 'url("' + art.src + '")');
+        item.appendChild(tile);
+        tileFrag.appendChild(item);
+      }
     }
     sphere.appendChild(tileFrag);
 
@@ -5058,27 +5048,52 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
       indexWrap.appendChild(idxFrag);
     }
 
-    var MAX_X = 5;
-    var SENS = 20;
-    var AUTO_SPEED = 8; /* deg per second: gentle continuous horizontal orbit */
+    /* --- motion: one rAF loop, dt-based physics (identical feel at 60 / 120 / 240 Hz) ---
+       idle  : gentle drift when nobody is hovering
+       seek  : pointer rests in the section → keeps gliding at SEEK_SPEED, then brakes on a
+               constant-deceleration curve so the next equatorial tile lands dead-centre
+       hold  : settled on a centred tile; stays still while the pointer rests, starts a new
+               seek once the pointer travels RESUME_MOVE px, and relaxes to idle when it leaves
+       drag  : pointer drags the sphere directly; release hands the fling to inertia
+       inertia: drag momentum decaying exponentially, then back to seek (if hovered) or idle */
+    var MAX_X = 5;              /* vertical tilt bound (deg) */
+    var SENS = 20;              /* drag: px per degree */
+    var DIR = -1;               /* orbit direction: rot.y decreases → tiles travel right-to-left */
+    var IDLE_SPEED = 9;         /* deg/s */
+    var SEEK_SPEED = 24;        /* deg/s */
+    var SEEK_MIN_STEPS = 0.8;   /* always travel ≥ 0.8 tile widths before the next centre stop */
+    var BRAKE = 40;             /* deg/s² braking into the centre stop */
+    var RESUME_MOVE = 96;       /* px of pointer travel while settled before the glide restarts */
+    var TAU_HOVER = 0.20;       /* s */
+    var TAU_IDLE = 0.55;        /* s */
+    var TAU_INERTIA = 0.36;     /* s */
+    var TAU_TILT = 0.55;        /* s */
+
     var rot = { x: 0, y: 0 };
+    var vw = 0, vp = 0;         /* yaw / pitch angular velocity (deg/s) */
+    var mode = 'idle';          /* idle | seek | hold | drag | inertia */
+    var modeBeforeDrag = 'idle';
+    var snapTarget = null;      /* absolute yaw (deg) the seek is braking into */
+    var snapBeforeDrag = null;  /* kept across a plain click so a seek in flight is not lost */
+    var hoverInside = false;    /* resting mouse / pen pointer inside the section */
+    var moveAccum = 0;
+    var lastHover = { x: 0, y: 0 };
     var dragging = false, moved = false, activeId = null;
     var downTile = null;
     var startRot = { x: 0, y: 0 }, startPos = { x: 0, y: 0 };
     var lastPos = { x: 0, y: 0 }, lastTime = 0;
-    var vel = { x: 0, y: 0 };
-    var inertiaId = 0;
+    var vel = { x: 0, y: 0 };   /* deg/s sampled from the drag */
     var dragEndAt = 0;
     var openState = null;
     var scrollLockedByDome = false;
     var lastFocus = null;
     var domeLive = false;
-    var hoverPause = false;
-    var autoRaf = 0, autoLast = 0, autoResumeAt = 0;
+    var rafId = 0, rafLast = 0;
 
     function clampNum(v, a, b) { return v < a ? a : v > b ? b : v; }
     function wrapDeg(d) { var a = (((d + 180) % 360) + 360) % 360; return a - 180; }
     var DEG = Math.PI / 180;
+
     /* the ring wraps a full 360°; tiles on the far hemisphere are never visible, so skip painting them */
     function cullTiles() {
       var cx = rot.x * DEG, cosX = Math.cos(cx), sinX = Math.sin(cx);
@@ -5117,53 +5132,121 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
       return { left: left, top: top, width: fw, height: fh };
     }
 
-    function stopInertia() {
-      if (inertiaId) { window.cancelAnimationFrame(inertiaId); inertiaId = 0; }
+    /* --- snapping helpers --- */
+    /* positive distance (deg) from the current yaw to the next centred alignment in DIR */
+    function aheadDistance() {
+      var m = ((rot.y % STEP) + STEP) % STEP;
+      var d = DIR < 0 ? m : (STEP - m);
+      if (d < 0.02) d += STEP;
+      return d;
     }
-    function startInertia(vx, vy) {
-      stopInertia();
+    function planSeek(steps) {
       if (reduceMotion) return;
-      var vX = clampNum(vx, -12, 12), vY = clampNum(vy, -12, 12);
-      if (Math.abs(vX) < 0.08 && Math.abs(vY) < 0.08) return;
-      var frames = 0;
-      function step() {
-        vX *= 0.94; vY *= 0.94; frames++;
-        rot.y = wrapDeg(rot.y + vX);
-        rot.x = clampNum(rot.x - vY, -MAX_X, MAX_X);
-        applyTransform();
-        if ((Math.abs(vX) < 0.02 && Math.abs(vY) < 0.02) || frames > 180) { inertiaId = 0; return; }
-        inertiaId = window.requestAnimationFrame(step);
-      }
-      inertiaId = window.requestAnimationFrame(step);
+      var d = aheadDistance();
+      var min = (steps || SEEK_MIN_STEPS) * STEP;
+      while (d + 0.001 < min) d += STEP;
+      snapTarget = rot.y + DIR * d;
+      mode = 'seek';
+      moveAccum = 0;
     }
-
-    /* continuous horizontal orbit: drifts on its own and yields to hover, drag, inertia and the enlarged viewer */
-    function autoTick(now) {
-      if (!domeLive || reduceMotion) { autoRaf = 0; return; }
-      autoRaf = window.requestAnimationFrame(autoTick);
-      if (!autoLast) autoLast = now;
-      var dt = Math.min(50, now - autoLast);
-      autoLast = now;
-      if (openState || dragging || hoverPause || inertiaId || document.hidden || now < autoResumeAt) return;
-      rot.y = wrapDeg(rot.y - AUTO_SPEED * dt / 1000);
+    function remainingToSnap() {
+      var raw = snapTarget - rot.y;
+      raw = ((raw + 180) % 360 + 360) % 360 - 180;
+      return DIR * raw;
+    }
+    function settle() {
+      rot.y = wrapDeg(snapTarget);
+      snapTarget = null;
+      vw = 0; vp = 0;
+      mode = 'hold';
+      moveAccum = 0;
       applyTransform();
     }
-    function startAuto() {
-      if (autoRaf || reduceMotion || !domeLive || document.hidden) return;
-      autoLast = 0;
-      autoRaf = window.requestAnimationFrame(autoTick);
+    function relaxTilt(dt) {
+      if (rot.x === 0) { vp = 0; return; }
+      var kt = 1 - Math.exp(-dt / TAU_TILT);
+      rot.x += (0 - rot.x) * kt;
+      if (Math.abs(rot.x) < 0.002) rot.x = 0;
     }
-    function stopAuto() {
-      if (autoRaf) { window.cancelAnimationFrame(autoRaf); autoRaf = 0; }
-    }
-    main.addEventListener('pointerenter', function (e) {
-      if (e.pointerType === 'mouse' || e.pointerType === 'pen') hoverPause = true;
-    });
-    main.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
-        hoverPause = false;
-        autoResumeAt = performance.now() + 450;
+
+    function tick(now) {
+      rafId = 0;
+      if (!domeLive || reduceMotion || document.hidden) return;
+      rafId = window.requestAnimationFrame(tick);
+      if (!rafLast) rafLast = now;
+      var dt = Math.min(0.05, Math.max(0.001, (now - rafLast) / 1000));
+      rafLast = now;
+      if (openState) return;            /* frozen while a work is enlarged */
+      if (mode === 'drag') return;      /* pointermove owns rot while dragging */
+
+      if (mode === 'inertia') {
+        var decay = Math.exp(-dt / TAU_INERTIA);
+        vw *= decay; vp *= decay;
+        rot.y = wrapDeg(rot.y + vw * dt);
+        rot.x = clampNum(rot.x + vp * dt, -MAX_X, MAX_X);
+        if (Math.abs(vw) < 1.6 && Math.abs(vp) < 1.6) {
+          vw = 0; vp = 0;
+          if (hoverInside) planSeek(0.55); else { mode = 'idle'; }
+        }
+        applyTransform();
+        return;
       }
+
+      relaxTilt(dt);
+
+      if (mode === 'hold') {
+        if (!hoverInside) { mode = 'idle'; }
+        applyTransform();
+        return;
+      }
+
+      if (hoverInside) {
+        if (mode !== 'seek' || snapTarget === null) planSeek(SEEK_MIN_STEPS);
+        var rem = remainingToSnap();
+        if (rem <= 0.03) { settle(); return; }
+        var brakeSpeed = Math.sqrt(2 * BRAKE * rem);
+        if (brakeSpeed <= Math.abs(vw)) {
+          /* braking zone: follow the constant-deceleration curve into the stop */
+          vw = DIR * brakeSpeed;
+        } else {
+          /* cruising: ease the speed toward SEEK_SPEED, never faster than the brake curve allows */
+          var kh = 1 - Math.exp(-dt / TAU_HOVER);
+          vw += (DIR * SEEK_SPEED - vw) * kh;
+          if (Math.abs(vw) > brakeSpeed) vw = DIR * brakeSpeed;
+        }
+        rot.y = wrapDeg(rot.y + vw * dt);
+      } else {
+        if (mode === 'seek') { mode = 'idle'; snapTarget = null; }
+        /* idle: ease toward the gentle drift speed */
+        var ki = 1 - Math.exp(-dt / TAU_IDLE);
+        vw += (DIR * IDLE_SPEED - vw) * ki;
+        rot.y = wrapDeg(rot.y + vw * dt);
+      }
+      applyTransform();
+    }
+    function startLoop() {
+      if (rafId || reduceMotion || !domeLive || document.hidden) return;
+      rafLast = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+    function stopLoop() {
+      if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    /* --- hover: the orbit never pauses under a resting pointer; it glides on and settles the
+           next tile in the middle, then waits there --- */
+    domeSection.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      hoverInside = true;
+      lastHover.x = e.clientX; lastHover.y = e.clientY;
+      if (mode === 'idle' || mode === 'hold') planSeek(SEEK_MIN_STEPS);
+      startLoop();
+    });
+    domeSection.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      hoverInside = false;
+      if (mode === 'seek') { mode = 'idle'; snapTarget = null; }
+      else if (mode === 'hold') { mode = 'idle'; }
     });
 
     function tileAtPoint(x, y) {
@@ -5174,11 +5257,22 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
       }
       return null;
     }
+    function tileFromEvent(e) {
+      var t = e.target;
+      while (t && t !== main) {
+        if (t.classList && t.classList.contains('dome-tile')) return t;
+        t = t.parentNode;
+      }
+      return null;
+    }
+
     function onPointerDown(e) {
       if (openState) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      stopInertia();
       dragging = true; moved = false; activeId = e.pointerId;
+      modeBeforeDrag = (mode === 'drag' || mode === 'inertia') ? 'idle' : mode;
+      snapBeforeDrag = snapTarget;
+      mode = 'drag';
       downTile = tileFromEvent(e) || tileAtPoint(e.clientX, e.clientY);
       startPos.x = e.clientX; startPos.y = e.clientY;
       startRot.x = rot.x; startRot.y = rot.y;
@@ -5188,24 +5282,40 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
       try { main.setPointerCapture(e.pointerId); } catch (err) {}
     }
     function onPointerMove(e) {
-      if (!dragging || e.pointerId !== activeId) return;
+      /* always track the pointer so a held stop only wakes on movement made *after* it settled */
+      var hx = e.clientX - lastHover.x, hy = e.clientY - lastHover.y;
+      lastHover.x = e.clientX; lastHover.y = e.clientY;
+      if (!dragging) {
+        if (hoverInside && mode === 'hold' && e.pointerType !== 'touch') {
+          if (hx !== 0 || hy !== 0) {
+            moveAccum += Math.sqrt(hx * hx + hy * hy);
+            if (moveAccum > RESUME_MOVE) planSeek(SEEK_MIN_STEPS);
+          }
+        }
+        return;
+      }
+      if (e.pointerId !== activeId) return;
       var now = performance.now();
       var dxT = e.clientX - startPos.x, dyT = e.clientY - startPos.y;
       if (!moved) {
         if (dxT * dxT + dyT * dyT <= 25) return;
         moved = true;
       }
-      var nextX = clampNum(startRot.x - dyT / SENS, -MAX_X, MAX_X);
-      var nextY = wrapDeg(startRot.y + dxT / SENS);
+      rot.y = wrapDeg(startRot.y + dxT / SENS);
+      rot.x = clampNum(startRot.x - dyT / SENS, -MAX_X, MAX_X);
       var dt = Math.max(8, now - lastTime);
       var ddx = e.clientX - lastPos.x, ddy = e.clientY - lastPos.y;
-      var vxI = clampNum((ddx / SENS) / dt * 16.67, -14, 14);
-      var vyI = clampNum((ddy / SENS) / dt * 16.67, -14, 14);
-      vel.x = vel.x * 0.55 + vxI * 0.45;
-      vel.y = vel.y * 0.55 + vyI * 0.45;
+      var vYaw = clampNum((ddx / SENS) / dt * 1000, -360, 360);
+      var vPitch = clampNum((-ddy / SENS) / dt * 1000, -240, 240);
+      var blend = 1 - Math.exp(-dt / 45);
+      vel.x = vel.x * (1 - blend) + vYaw * blend;
+      vel.y = vel.y * (1 - blend) + vPitch * blend;
       lastPos.x = e.clientX; lastPos.y = e.clientY; lastTime = now;
-      rot.x = nextX; rot.y = nextY;
       applyTransform();
+    }
+    function afterDrag() {
+      vp = 0;
+      if (hoverInside) planSeek(0.55); else mode = 'idle';
     }
     function finishDrag(e, cancelled) {
       if (!dragging) return;
@@ -5216,17 +5326,26 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
         try { main.releasePointerCapture(e.pointerId); } catch (err) {}
       }
       activeId = null;
+      if (e && typeof e.clientX === 'number') { lastHover.x = e.clientX; lastHover.y = e.clientY; }
+      snapTarget = null;
       if (moved) {
         dragEndAt = performance.now();
         var stale = performance.now() - lastTime;
-        if (!cancelled && stale < 420 && !reduceMotion) {
-          /* decay stale velocity instead of a hard cut-off so slow devices still get a natural glide-on */
-          var fresh = clampNum(1 - Math.max(0, stale - 80) / 340, 0, 1);
-          if (fresh > 0.05) startInertia(vel.x * fresh * 0.7, vel.y * fresh * 0.7);
+        if (!cancelled && stale < 240 && !reduceMotion) {
+          var fresh = clampNum(1 - Math.max(0, stale - 60) / 260, 0, 1);
+          vw = vel.x * fresh;
+          vp = vel.y * fresh;
+          if (Math.abs(vw) < 3 && Math.abs(vp) < 3) { vw = 0; afterDrag(); }
+          else mode = 'inertia';
+        } else {
+          vw = 0; afterDrag();
         }
+      } else {
+        /* plain press without movement: resume whatever the sphere was doing before */
+        mode = modeBeforeDrag === 'drag' ? 'idle' : modeBeforeDrag;
+        if (mode === 'seek') { snapTarget = snapBeforeDrag; if (snapTarget === null) planSeek(SEEK_MIN_STEPS); }
       }
       moved = false;
-      autoResumeAt = performance.now() + 1400;
     }
 
     main.addEventListener('pointerdown', onPointerDown);
@@ -5251,10 +5370,11 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
       if (openState || !tile) return;
       var it = WORKS[index];
       if (!it) return;
-      stopInertia();
       var rr = root.getBoundingClientRect();
       var tr = tile.getBoundingClientRect();
       if (tr.width <= 0 || tr.height <= 0) return;
+      vw = 0; vp = 0;
+      if (mode === 'inertia' || mode === 'drag') mode = 'idle';
       var tgt = computeTarget(it);
       var overlay = document.createElement('div');
       overlay.className = 'dome-enlarge';
@@ -5311,7 +5431,7 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
         if (tile) tile.style.visibility = '';
         if (openState === st) openState = null;
         unlockScroll();
-        autoResumeAt = performance.now() + 900;
+        if (hoverInside && (mode === 'idle' || mode === 'hold')) planSeek(SEEK_MIN_STEPS);
         if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (err) {} }
         lastFocus = null;
       };
@@ -5331,14 +5451,6 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
       window.setTimeout(finish, 700);
     }
 
-    function tileFromEvent(e) {
-      var t = e.target;
-      while (t && t !== main) {
-        if (t.classList && t.classList.contains('dome-tile')) return t;
-        t = t.parentNode;
-      }
-      return null;
-    }
     main.addEventListener('click', function (e) {
       var pressed = downTile;
       downTile = null;
@@ -5409,27 +5521,22 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
     }
     window.addEventListener('blur', function () { if (dragging) finishDrag(null, true); });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { stopInertia(); stopAuto(); if (dragging) finishDrag(null, true); }
-      else { autoLast = 0; startAuto(); }
+      if (document.hidden) { stopLoop(); if (dragging) finishDrag(null, true); }
+      else { startLoop(); }
     });
 
-    /* only render and auto-orbit the 175 3D tiles while the gallery is near the viewport */
+    /* only animate the 63 3D tiles while the gallery is near the viewport */
     if (window.IntersectionObserver) {
       var domeIO = new IntersectionObserver(function (entries) {
         domeLive = entries[0].isIntersecting;
         domeSection.classList.toggle('is-dome-live', domeLive);
-        if (domeLive) {
-          autoResumeAt = performance.now() + 450;
-          startAuto();
-        } else {
-          stopAuto();
-        }
+        if (domeLive) startLoop(); else stopLoop();
       }, { rootMargin: '0px' });
       domeIO.observe(domeSection);
     } else {
       domeLive = true;
       domeSection.classList.add('is-dome-live');
-      startAuto();
+      startLoop();
     }
 
     computeRadius();

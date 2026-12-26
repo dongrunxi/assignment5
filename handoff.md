@@ -34,6 +34,20 @@
 - 版面：桌面车宽 `min(w*0.19, 310)`、地面 `0.815h`、`minX=0.64w`（让开车道中央双黄线，把车停在粉色的同向车道上）、`maxX=0.82w`；移动端车宽 `min(w*0.44, 225)`、地面 `0.705h`、`[0.42w, 0.84w]`。dpr 上限 2，sprite 按 `SS=3` 超采样烘焙。
 - 想调浓淡/大小：改 `measure()` 里的尺寸与地面比例；想换车身颜色：改 `drawBody()` 顶部那条 `createLinearGradient` 的色标。
 
+## 二·补2 调「数智插画球面画廊（Dome Gallery）」
+
+- 源文件：`portfolio/tools/dome_gallery.js`；改完跑 `python portfolio/tools/inject_dome.py`，脚本会同时写源工程 `index.src.html`（图在 `assets/illustrations/…`）与部署包 `index.html`（图在 `images/…`，脚本自动改写路径）。不要直接改 HTML 里的副本，下次注入会覆盖。
+- 密度：球面是 **21 列 × 3 环 = 63 块**（旧版 35 列 × 5 行 175 块）。`SEG = 21`、`STEP = 360 / SEG ≈ 17.14°` 既是列距也是每块的角宽；`ROWS = [-STEP, 0, STEP]` 是三条纬线。每列赤道上都有一块，所以任意一列转到正前方时，它中间那块必然落在正中。CSS 里 `.dome-root{ --segments-x: 21; --segments-y: 21; --tile-radius: clamp(10px, 1.05vw, 17px); }`，`.dome-tile` 的 `inset: clamp(3px, .42vw, 7px)`。半径公式不变：桌面 1488 宽 → `--radius ≈ 743px`，正面瓷砖约 209px（旧版约 127px）。想更疏就把 `SEG` 调小（如 17 → 每块角宽 21.2°、正面约 257px），调大则更密。
+- 选图顺序：`WORKS[(c + 4 * r) % 9]`（c 列、r 行）——同列三幅不同、相邻列同一行不重复、整幅排布周期 9 列（154°，在球背面），视野里不会出现「壁纸式」重复。
+- 运动（一个 rAF 循环，全部按 `dt` 秒积分：60 / 120 / 240Hz 手感一致；旧版惯性是每帧 ×0.94，高刷屏上会快 4 倍）：
+  - `IDLE_SPEED = 9°/s`：无人停留时的怠速漂移，`TAU_IDLE = 0.55s` 缓入缓出；
+  - `SEEK_SPEED = 24°/s`：鼠标停进 `.illust-gallery`（整张卡片，含标题区）后**不停**，反而缓加速到 24°/s 继续转（`TAU_HOVER = 0.20s`），并且至少再走过 `SEEK_MIN_STEPS = 0.8` 块（实际 0.8–1.8 块，约 1.0–1.8s）；
+  - 进站：`BRAKE = 40°/s²` 匀减速，`v = √(2·BRAKE·剩余角)`，刹停在 `rot.y ≡ 0 (mod STEP)` → 赤道中间那块落进正中（实测误差 < 0.01°，209px 的块中心与舞台中心偏差 < 0.02px）后 `hold` 静止；
+  - `hold` 期间：指针小范围移动（累计 < `RESUME_MOVE = 96px`，如挪去点作品）不会打断；累计超过 96px 才重新起步再吸下一幅；指针移出板块立刻回到怠速漂移；
+  - 拖拽：`SENS = 20px/°`，松手 `TAU_INERTIA = 0.36s` 指数惯性；仍在板块内则在惯性 < 1.6°/s 后接 `planSeek(0.55)` 吸附到对齐位，不在则回到怠速；`MAX_X = 5°` 上下限，不拖时 `TAU_TILT = 0.55s` 自动回正；
+  - 放大查看 / 索引按钮 / Esc / 滚动锁 / 离屏停循环 / `reduce`（不跑循环，静态停在 `rot.y = 0` 的居中原位，拖拽无惯性）全部沿用原逻辑；放大视图打开时循环冻结，关闭后若指针还在板块内会继续转到下一幅居中停稳。
+- 验证脚本：`Temp\test_dome.py`（怠速、悬停续转+刹停误差、停稳保持、小移/大移、离开、重进、拖拽+惯性+吸附、点击放大、fps）、`Temp\shot_dome_mobile.py`（390×844 与 `reduce`）、`Temp\shot_dome1.py` / `shot_dome2.py`（截图）。回归用例 `tests/features.py` 已同步为 63 块与新悬停语义。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
