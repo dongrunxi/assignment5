@@ -1712,19 +1712,41 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 .carlayer{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.1s var(--ease); }
 .carlayer.is-ready{ opacity:1; }
 @media (max-width:900px){ .carlayer{ opacity:0; } .carlayer.is-ready{ opacity:.95; } }
-/* ---------- Skills · Threads 线场背景 ---------- */
-.skills{ overflow:hidden; }
-.threadsbg{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; opacity:0; transition:opacity 1.2s var(--ease); pointer-events:none; }
-.skills.is-live .threadsbg{ opacity:.42; }
-.skills .wrap{ position:relative; z-index:2; }
+/* ---------- Skills · 红幕胶片（The Renaissance Edition 背景电影） ---------- */
+.skills{ position:relative; padding-top:0; min-height:100vh; min-height:100svh; }
+.skills-reel{ position:sticky; top:0; z-index:0; height:100vh; height:100svh; margin-bottom:-100vh; margin-bottom:-100svh; overflow:hidden; background:#140a09; pointer-events:none; opacity:0; transition:opacity 1.8s var(--ease); }
+.skills.is-live .skills-reel{ opacity:1; }
+.skills-reel video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 44%; display:block; opacity:0; will-change:opacity; }
+.skills-reel video.is-on{ opacity:1; }
+.skills-reel video.is-fade{ transition:opacity 1.15s linear; }
+.skills .wrap{ position:relative; z-index:2; padding-top:clamp(64px, 6.4vw, 104px); }
 .skills::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
-    radial-gradient(112% 84% at 16% 6%, rgba(11,9,10,.56), rgba(11,9,10,.18) 46%, rgba(11,9,10,0) 78%),
-    linear-gradient(180deg, rgba(11,9,10,.46) 0%, rgba(11,9,10,.08) 26%, rgba(11,9,10,.42) 100%); }
+    linear-gradient(180deg, rgba(11,9,10,.97) 0%, rgba(11,9,10,.74) 7%, rgba(11,9,10,.42) 19%, rgba(11,9,10,.30) 50%, rgba(11,9,10,.58) 80%, rgba(11,9,10,.98) 100%),
+    radial-gradient(112% 78% at 12% 30%, rgba(11,9,10,.72), rgba(11,9,10,.32) 48%, rgba(11,9,10,0) 76%),
+    radial-gradient(90% 80% at 96% 42%, rgba(11,9,10,.44), rgba(11,9,10,0) 62%); }
+/* 胶片上的文字：字号与字重不变，底色变亮后把次级文字与细线提一档，压住画面细节 */
+.skills .sec-top{ color:rgba(243,236,224,.82); border-top-color:rgba(243,236,224,.3); }
+.skills .sec-side{ color:rgba(243,236,224,.66); }
+.skills .sec-rule{ background:rgba(243,236,224,.3); }
+.skills .wrap p, .skills .skills-quote, .skills .tool-strip span{ text-shadow:0 1px 2px rgba(8,6,6,.62), 0 2px 22px rgba(8,6,6,.58); }
+.skills-intro p{ color:rgba(243,236,224,.86); }
+.skills .skills-quote{ color:rgba(243,236,224,.96); border-top-color:rgba(243,236,224,.28); }
+.skills .skill-list{ border-top-color:rgba(243,236,224,.28); }
+.skills .skill-row{ border-bottom-color:rgba(243,236,224,.2); }
+.skills .skill-sub{ color:rgba(243,236,224,.8) !important; }
+.skills .skill-row p{ color:rgba(243,236,224,.88); }
+.skills .skill-arrow{ color:rgba(243,236,224,.62); }
+.skills .skill-row:hover{ background:linear-gradient(90deg, rgba(16,8,7,.62), rgba(16,8,7,.16) 70%); }
+.skills .skill-row:hover .skill-arrow{ color:var(--red); }
+.skills .tool-strip{ border-top-color:rgba(243,236,224,.28); }
+.skills .tool-strip .ts-label{ color:rgba(243,236,224,.64); }
+.skills .tool-strip i{ text-shadow:none; }
 @media (max-width:900px){
-  .skills.is-live .threadsbg{ opacity:.5; }
+  .skills-reel video{ object-position:56% 46%; }
+  .skills::before{ background:
+    linear-gradient(180deg, rgba(11,9,10,.96) 0%, rgba(11,9,10,.68) 8%, rgba(11,9,10,.60) 46%, rgba(11,9,10,.60) 64%, rgba(11,9,10,.78) 86%, rgba(11,9,10,.98) 100%); }
 }
-
 </style>
 <noscript><style>.opening{display:none!important}.js .hero-anim,.js .title-line,.js .portrait-wrap,.js .hero-console,.js [data-reveal],.js .sec-en[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}
 </style></noscript>
@@ -2023,7 +2045,10 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 
   <!-- ============ SKILLS ============ -->
   <section class="section skills" id="skills" data-section="skills" aria-labelledby="skillsTitle">
-    <canvas class="threadsbg" id="threadsCanvas" aria-hidden="true"></canvas>
+    <div class="skills-reel" aria-hidden="true">
+      <video id="reelA" class="is-on" muted playsinline preload="metadata" tabindex="-1" disablepictureinpicture poster="other/video/skills-reel-poster.jpg" src="other/video/skills-reel.mp4"></video>
+      <video id="reelB" muted playsinline preload="none" tabindex="-1" disablepictureinpicture data-src="other/video/skills-reel.mp4"></video>
+    </div>
     <div class="wrap">
       <div class="sec-top"><span class="sec-no">03</span><span>CAPABILITIES / 个人优势</span><span class="sec-rule" aria-hidden="true"></span><span class="sec-side">判断力 × 执行力</span></div>
       <div class="skills-grid">
@@ -3035,258 +3060,130 @@ void main(){
 </script>
 <!-- CAR:END -->
 
-<!-- ============ 能力板块 · Threads 线场（原生 WebGL） ============ -->
+<!-- ============ 能力板块 · 红幕胶片（The Renaissance Edition 背景电影） ============ -->
 <script>
 (function () {
   'use strict';
   var section = document.getElementById('skills');
-  var canvas = document.getElementById('threadsCanvas');
-  if (!section || !canvas) return;
+  if (!section) return;
+  var reel = section.querySelector('.skills-reel');
+  var vids = reel ? [].slice.call(reel.querySelectorAll('video')) : [];
+  if (!reel || vids.length < 2) return;
+  var a = vids[0], b = vids[1];
 
-  var gl = null;
-  try {
-    gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'low-power' });
-    if (!gl) gl = canvas.getContext('experimental-webgl');
-  } catch (e) { gl = null; }
-  if (!gl) { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); return; }
+  var FADE = 1.15;                 // 片尾与片头交叠的秒数（两路画面交叉溶化，循环不硬切）
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  var isSmall = (window.innerWidth || 1024) < 900;
-  var lines = isSmall ? 24 : 42;
+  var cur = 0, fading = false, inView = false, raf = 0, primed = false, failed = false;
 
-  var VS = 'attribute vec2 position; attribute vec2 uv; varying vec2 vUv;\n' +
-    'void main(){ vUv = uv; gl_Position = vec4(position, 0.0, 1.0); }';
+  function active() { return vids[cur]; }
 
-  var FS_TMPL = `
-precision highp float;
-uniform float iTime;
-uniform vec3 iResolution;
-uniform vec3 uColor;
-uniform float uAmplitude;
-uniform float uDistance;
-uniform vec2 uMouse;
-
-#define PI 3.1415926538
-const int u_line_count = __LINES__;
-const float u_line_width = 6.0;
-const float u_line_blur = 12.0;
-
-float Perlin2D(vec2 P) {
-    vec2 Pi = floor(P);
-    vec4 Pf_Pfmin1 = P.xyxy - vec4(Pi, Pi + 1.0);
-    vec4 Pt = vec4(Pi.xy, Pi.xy + 1.0);
-    Pt = Pt - floor(Pt * (1.0 / 71.0)) * 71.0;
-    Pt += vec2(26.0, 161.0).xyxy;
-    Pt *= Pt;
-    Pt = Pt.xzxz * Pt.yyww;
-    vec4 hash_x = fract(Pt * (1.0 / 951.135664));
-    vec4 hash_y = fract(Pt * (1.0 / 642.949883));
-    vec4 grad_x = hash_x - 0.49999;
-    vec4 grad_y = hash_y - 0.49999;
-    vec4 grad_results = inversesqrt(grad_x * grad_x + grad_y * grad_y)
-        * (grad_x * Pf_Pfmin1.xzxz + grad_y * Pf_Pfmin1.yyww);
-    grad_results *= 1.4142135623730950;
-    vec2 blend = Pf_Pfmin1.xy * Pf_Pfmin1.xy * Pf_Pfmin1.xy
-               * (Pf_Pfmin1.xy * (Pf_Pfmin1.xy * 6.0 - 15.0) + 10.0);
-    vec4 blend2 = vec4(blend, vec2(1.0 - blend));
-    return dot(grad_results, blend2.zxzx * blend2.wwyy);
-}
-
-float pixel(float count, vec2 resolution) {
-    return (1.0 / max(resolution.x, resolution.y)) * count;
-}
-
-float lineFn(vec2 st, float width, float perc, float offset, vec2 mouse, float time, float amplitude, float distance) {
-    float split_offset = (perc * 0.4);
-    float split_point = 0.1 + split_offset;
-    float amplitude_normal = smoothstep(split_point, 0.7, st.x);
-    float amplitude_strength = 0.5;
-    float finalAmplitude = amplitude_normal * amplitude_strength
-                           * amplitude * (1.0 + (mouse.y - 0.5) * 0.2);
-    float time_scaled = time / 10.0 + (mouse.x - 0.5) * 1.0;
-    float blur = smoothstep(split_point, split_point + 0.05, st.x) * perc;
-    float xnoise = mix(
-        Perlin2D(vec2(time_scaled, st.x + perc) * 2.5),
-        Perlin2D(vec2(time_scaled, st.x + time_scaled) * 3.5) / 1.5,
-        st.x * 0.3
-    );
-    float spread = clamp(distance, 0.0, 1.0);
-    float y = mix(0.5, perc, spread) + xnoise / 2.0 * finalAmplitude;
-    float line_start = smoothstep(
-        y + (width / 2.0) + (u_line_blur * pixel(1.0, iResolution.xy) * blur),
-        y,
-        st.y
-    );
-    float line_end = smoothstep(
-        y,
-        y - (width / 2.0) - (u_line_blur * pixel(1.0, iResolution.xy) * blur),
-        st.y
-    );
-    return clamp(
-        (line_start - line_end) * mix(1.0, 1.0 - 0.55 * perc, spread),
-        0.0,
-        1.0
-    );
-}
-
-void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-    vec2 uv = fragCoord / iResolution.xy;
-    float line_strength = 1.0;
-    for (int i = 0; i < u_line_count; i++) {
-        float p = float(i) / float(u_line_count);
-        line_strength *= (1.0 - lineFn(
-            uv,
-            u_line_width * pixel(1.0, iResolution.xy) * (1.0 - p),
-            p,
-            (PI * 1.0) * p,
-            uMouse,
-            iTime,
-            uAmplitude,
-            uDistance
-        ));
+  /* 第二路视频等第一次进入视口才开始加载，首屏不为它多花流量 */
+  function prime() {
+    if (primed) return;
+    primed = true;
+    if (!b.getAttribute('src')) {
+      var src = b.getAttribute('data-src') || a.getAttribute('src');
+      if (src) { b.setAttribute('preload', 'auto'); b.setAttribute('src', src); b.load(); }
     }
-    float colorVal = 1.0 - line_strength;
-    fragColor = vec4(uColor * colorVal, colorVal);
-}
-
-void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
-`;
-
-  var FS = FS_TMPL.replace('__LINES__', String(lines));
-
-  function compile(type, src) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      if (window.console) console.warn('[threads]', gl.getShaderInfoLog(s));
-      return null;
-    }
-    return s;
   }
 
-  var vs = compile(gl.VERTEX_SHADER, VS);
-  var fs = compile(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); return; }
-
-  var prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    if (window.console) console.warn('[threads]', gl.getProgramInfoLog(prog));
-    if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
-    return;
-  }
-  gl.useProgram(prog);
-
-  // 一个覆盖全屏的三角形
-  var verts = new Float32Array([-1, -1, 0, 0, 3, -1, 2, 0, -1, 3, 0, 2]);
-  var buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
-
-  var aPos = gl.getAttribLocation(prog, 'position');
-  var aUv = gl.getAttribLocation(prog, 'uv');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
-  gl.enableVertexAttribArray(aUv);
-  gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
-
-  var U = {
-    time: gl.getUniformLocation(prog, 'iTime'),
-    res:  gl.getUniformLocation(prog, 'iResolution'),
-    color: gl.getUniformLocation(prog, 'uColor'),
-    amp:  gl.getUniformLocation(prog, 'uAmplitude'),
-    dist: gl.getUniformLocation(prog, 'uDistance'),
-    mouse: gl.getUniformLocation(prog, 'uMouse')
-  };
-
-  gl.clearColor(0, 0, 0, 0);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-  gl.uniform3f(U.color, 0.99, 0.96, 0.92);
-  gl.uniform1f(U.amp, 1.0);
-  gl.uniform1f(U.dist, 1.0);
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (isSmall ? 0.8 : 1.0);
-  var view = { w: 0, h: 0 };
-  var t = 0, last = 0, raf = 0, running = false;
-  var cur = [0.5, 0.5], target = [0.5, 0.5];
-
-  function resize() {
-    var w = canvas.clientWidth || section.clientWidth;
-    var h = canvas.clientHeight || section.clientHeight;
-    if (!w || !h) return;
-    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-    if (pw === view.w && ph === view.h) return;
-    view.w = pw; view.h = ph;
-    canvas.width = pw; canvas.height = ph;
-    gl.viewport(0, 0, pw, ph);
-    gl.uniform3f(U.res, pw, ph, pw / ph);
+  function safePlay(v) {
+    try { var p = v.play(); if (p && p.catch) p.catch(function () { failed = true; }); } catch (e) { failed = true; }
   }
 
-  function draw(now) {
-    raf = 0;
-    if (!running) return;
-    if (!last) last = now;
-    var dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    t += dt;
-
-    cur[0] += 0.05 * (target[0] - cur[0]);
-    cur[1] += 0.05 * (target[1] - cur[1]);
-
-    resize();
-    gl.uniform1f(U.time, t);
-    gl.uniform2f(U.mouse, cur[0], cur[1]);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!section.classList.contains('is-live')) section.classList.add('is-live');
-    raf = requestAnimationFrame(draw);
-  }
-
-  function start() {
-    if (running || reduce) return;
-    running = true; last = 0;
-    if (!raf) raf = requestAnimationFrame(draw);
-  }
-  function stop() {
-    running = false;
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  }
-
-  // 首帧
-  resize();
-  gl.uniform1f(U.time, 0);
-  gl.uniform2f(U.mouse, 0.5, 0.5);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-  section.classList.add('is-live');
-
-  if (!reduce) {
-    section.addEventListener('pointermove', function (e) {
-      var r = section.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      target[0] = (e.clientX - r.left) / r.width;
-      target[1] = 1.0 - (e.clientY - r.top) / r.height;
-    }, { passive: true });
-    section.addEventListener('pointerleave', function () { target[0] = 0.5; target[1] = 0.5; }, { passive: true });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) start(); else stop(); });
-      }, { threshold: 0.03 }).observe(section);
-    } else { start(); }
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop();
-      else {
-        var r = section.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) start();
-      }
+  /* 当前片快放完时，让另一路从 0 秒开始淡入盖住它，播完再悄悄复位 */
+  function swapIfNeeded() {
+    if (fading) return;
+    var v = active(), n = vids[1 - cur];
+    if (!v.duration || v.paused || v.ended) return;
+    if (v.duration - v.currentTime > FADE) return;
+    if (n.readyState < 2) return;                 // 备用片还没准备好就再等一帧
+    fading = true;
+    try { n.currentTime = 0; } catch (e) {}
+    n.classList.remove('is-fade', 'is-on');
+    n.style.opacity = '0';
+    n.style.zIndex = '2'; v.style.zIndex = '1';
+    safePlay(n);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        n.classList.add('is-fade', 'is-on');
+        n.style.opacity = '';
+      });
     });
-
-    window.addEventListener('resize', function () { resize(); }, { passive: true });
+    setTimeout(function () {
+      try { v.pause(); v.currentTime = 0; } catch (e) {}
+      v.classList.remove('is-fade', 'is-on');
+      v.style.opacity = '';
+      v.style.zIndex = '';
+      cur = 1 - cur;
+      fading = false;
+    }, FADE * 1000 + 160);
   }
+
+  function loop() {
+    raf = 0;
+    if (!inView || document.hidden || reduce) return;
+    swapIfNeeded();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function play() {
+    if (reduce) return;
+    for (var i = 0; i < vids.length; i++) if (vids[i] !== active() && !fading) vids[i].pause();
+    failed = false;
+    safePlay(active());
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+
+  function pause() {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    for (var i = 0; i < vids.length; i++) vids[i].pause();
+  }
+
+  function enter() {
+    prime();
+    if (reduce) { pause(); }
+    section.classList.add('is-live');
+    play();
+  }
+
+  function leave() {
+    section.classList.remove('is-live');
+    pause();
+  }
+
+  /* 万一 rAF 被节流导致没来得及交叉溶化，片尾直接接回片头 */
+  a.addEventListener('ended', function () { if (this === active() && !fading) { try { this.currentTime = 0; } catch (e) {} if (!reduce && inView) safePlay(this); } });
+  b.addEventListener('ended', function () { if (this === active() && !fading) { try { this.currentTime = 0; } catch (e) {} if (!reduce && inView) safePlay(this); } });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        inView = en.isIntersecting;
+        if (inView) enter(); else leave();
+      });
+    }, { threshold: 0.03 }).observe(section);
+  } else {
+    inView = true; enter();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { pause(); }
+    else if (inView) { play(); }
+  });
+
+  window.__reel = {
+    state: function () {
+      var v = active();
+      return {
+        cur: cur, fading: fading, inView: inView, live: section.classList.contains('is-live'), reduce: reduce, failed: failed,
+        t: v ? +v.currentTime.toFixed(2) : 0, d: v ? +(v.duration || 0).toFixed(2) : 0, paused: v ? v.paused : true,
+        ready: v ? v.readyState : 0, primed: primed
+      };
+    }
+  };
 })();
 </script>
 </main>

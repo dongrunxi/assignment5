@@ -7,7 +7,7 @@
 | `index.html` | 首页全部内容与样式、脚本 | 可以，但注意内联贴图很长，别整段覆盖 |
 | `index01–07.html` | 七组作品详情页 | 可以，纯静态 |
 | `images/` | 插画与项目配图 | 换图保持同名即可 |
-| `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg` | 换视频注意保留同名 poster |
+| `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg`；能力板块胶片 `skills-reel.mp4` 与海报 `skills-reel-poster.jpg` | 换视频注意保留同名 poster |
 | `other/avatar/` | 3D 头像四套表情贴图 | 尺寸需保持 2048×2048 |
 
 ## 二、常见改动
@@ -80,6 +80,17 @@
 - 新增详情页 `Desktop/assignment5/index07.html`（模板同 `index06.html`，4 条要点 + 3 个数字 + 5 个标签 + 返回 / 在线体验 / 物件管理台 / GitHub 四个按钮）；同时把 `index01–06.html` 页眉的 `0X / 06` 改成 `0X / 07`。
 - `PROJECTS` 的长度是动态的（星点 DOM、编号按钮、计数、上一组 / 下一组都按数组走），再加第 08 组照抄第 07 条即可，只需要记得补 nth-child(8) 兜底和详情页。
 - 验收：`Temp/test_wg7.py`（本地 8134：7 星 / 7 编号 / `07 / 07 组作品` / 抽屉标题与三条链接 / 下一组回绕到 01 / 390 宽无横向溢出 / index07 页眉 07 / 07）、`Temp/shot_yuye.py`（线上 yuye 主场景加载到 `is-ready`、WebGL 2、0 报错、Asset Lab 43 张卡片）。
+
+## 二·补6 能力板块 → 红幕胶片（The Renaissance Edition 背景电影）
+
+- 能力板块原来的「Threads 线场」WebGL 背景已整块删除（CSS `.threadsbg` / `.skills.is-live .threadsbg`、HTML `<canvas id="threadsCanvas">`、JS 里 8.5KB 的 Threads 着色器脚本），换成 30 秒胶片《The Renaissance Edition》：红幕布前三位老学者围着笔记本电脑 → 镜头一路后拉露出幕布支架与画室 → 十二架画架同画一个题材 → 穿过门廊进入宫殿画廊，红幕成了展厅尽头的一幅画。文字内容、字号、栅格布局全部没动。
+- 源文件：`portfolio/tools/skills_reel.css` / `skills_reel.html` / `skills_reel.js`，改完跑 `python portfolio/tools/patch_skills_reel.py`（幂等、可重复应用，同时写 `portfolio/index.src.html` 与 `Desktop/assignment5/index.html`：从 `/* ---------- Skills · 红幕胶片` 起整段替换到 `</style>`、把 `skills-reel` 容器整块替换、把胶片 `<script>` 替换为新脚本；`__DIR__` 按端替换成 `assets/video` / `other/video`）。
+- 素材（`other/video/` 与 `portfolio/assets/video/` 各一份）：`skills-reel.mp4`（1280×720 / 24fps / 30.0s / H.264 yuv420p / 无音轨 / 3.9MB；源文件 86MB、22Mbps，重编码为 crf31 preset slower + faststart）、`skills-reel-poster.jpg`（t≈2.2s 红底三学者，103KB，作 `poster` 与减少动态效果下的静态画面）。源片来自用户提供的 `素材1.html`（CloudFront 外链），只取了胶片视频与字句灵感，原页的标题、滚动驱动、像素追踪框都没有搬。
+- 实现：`.skills-reel` 是 `position: sticky; top:0; height:100svh; margin-bottom:-100svh` 的胶片层（`.skills` 的 `padding-top` 移到 `.wrap`，`min-height:100svh`），板块比一屏高时胶片钉在视口里、文案从上面滚过；手机上也不会因为 section 太高把 16:9 视频裁成一条。两路 `<video>`（`#reelA` / `#reelB`）播同一个文件：B 第一次进入视口才挂 `src` + `load()`；A 距片尾 ≤ `FADE`(1.15s) 时 B 从 0s 起 `play()` 并加 `is-fade` 淡入，`FADE*1000+160ms` 后 A 暂停归零、`cur` 换到 B——片尾（宫殿画廊）与片头（红底学者）是 1.15 秒交叉溶化，不是硬切。`rAF` 只在「在视口里 + 页面可见 + 非减少动态」时跑；离屏/切标签页即停，回来续播。`ended` 事件兜底：rAF 被节流导致没来得及交叠时，片尾直接接回片头。
+- 可读性：底色变亮后 `.skills::before` 重写为「上下压暗 + 左列/右缘径向压暗」三层渐变（顶部 .97 与上一板块衔接、腰部 .30），并把本板块内的次级文字与细线提一档（`.skill-sub` .52→.8、`.skill-row p` .68→.88、`.skills-intro p` .86、`.skills-quote` .96、`.sec-top` .82、`.sec-side` .66、`.skill-arrow` .62、分隔线 .14→.2~.3、悬停底色改为暗色玻璃感、正文两层 text-shadow）。`≤900px` 换成单层更强的竖向遮罩（腰 .60）。
+- 减少动态效果：不播放，只显示 `poster`，不启 rAF；`is-live` 照常加（胶片层显示）。
+- 验收：`Temp/test_reel.py W H TAG`（几何：1600×900 下 section 1268 / reel 900 且 sticky；t=1.2 / 7.5 / 15.5 / 23.5 截图；30s 处 `cur` 0→1 交叉溶化、A 归零暂停、B 播放；滚出视口 paused + is-live 移除、滚回续播；reduced-motion 下 `t=0 paused` 显示海报；0 报错）、`Temp/shot_reel_resp.py`（1920/1440/1280/1024/768/390 六档：reel 始终 [0, vh]、无横向溢出）。调试：控制台 `__reel.state()`。
+- 回滚：`portfolio/_backup/index-before-reel.html`、`index-src-before-reel.html` 为换背景前的两份完整 index（含 Threads 旧版）。
 
 ## 三、回滚
 
