@@ -48,6 +48,17 @@
   - 放大查看 / 索引按钮 / Esc / 滚动锁 / 离屏停循环 / `reduce`（不跑循环，静态停在 `rot.y = 0` 的居中原位，拖拽无惯性）全部沿用原逻辑；放大视图打开时循环冻结，关闭后若指针还在板块内会继续转到下一幅居中停稳。
 - 验证脚本：`Temp\test_dome.py`（怠速、悬停续转+刹停误差、停稳保持、小移/大移、离开、重进、拖拽+惯性+吸附、点击放大、fps）、`Temp\shot_dome_mobile.py`（390×844 与 `reduce`）、`Temp\shot_dome1.py` / `shot_dome2.py`（截图）。回归用例 `tests/features.py` 已同步为 63 块与新悬停语义。
 
+## 二·补3 调「项目星图（六组作品的 WebGL 银河）」
+
+- 这段脚本内联在 `index.html` 里（没有单独源文件），锚点是 `var SECTION = document.querySelector('.wg[data-work-galaxy]');`。改动走 `portfolio/tools/patch_wg_smooth.py`（幂等，同时写源工程 `index.src.html` 与部署包 `index.html`，两份的这段脚本完全一致）；改完源工程再跑一次 `python portfolio/tools/build.py` 重建 `portfolio/index.html`。
+- 主循环 `frame(ts)` 里所有时间常数都以「秒」为单位、按 `dt` 做指数逼近（`k = 1 - Math.exp(-dt / TAU)`），60 / 120 / 240Hz 手感一致；旧版是每帧固定 ×0.055，在 240Hz 上等效把时间常数砍成 1/4（实测同一段 11° 视差收拢时间：旧版 240Hz 0.41s / 60Hz 1.47s；新版两边都 ≈ 0.88s）。
+  - `TAU_CAM = 0.18`：相机 yaw / elev 跟随拖拽与指针视差；`TAU_DIST = 0.34`：镜头远近；`SETTLE_EPS = 0.00035`：离目标多近算停稳（弧度）。
+  - `TAU_SPIN = 0.30`：松手惯性衰减；`pointermove` 里按事件间隔采样角速度（`dragVy / dragVp`，0.6 / 0.4 指数平滑），`pointerup` 时若松手前 90ms 内还在动就甩出去：`vYaw = clamp(dragVy·f, ±3.2 rad/s)`、`vElev = clamp(dragVp·f, ±1.0)`，`|v| < 0.02` 归零；停住 90ms 以上再松手不甩；`pointerdown` 会接住正在滑行的银河；`stop()`（离屏 / 切后台）会把 vYaw / vElev 清零，滚回来不会凭空滑一下。
+  - `IDLE_FPS = 40`：帧预算。热区（拖拽 / 惯性 / 指针在星图里移动 / 相机还在追目标 / 悬停 / 选中，`markHot(ms)` 记 `hotUntil`）内跟屏幕满帧；真正静止时只按 40fps 重绘（银河自转外圈约 4px/s，40fps 下每帧位移 < 0.1px，肉眼无差）。实测：静止 40 draws/s、指针移动 240 draws/s、停住 1~2s 内回落 40、滚走 0。
+  - 其它：`mul4(a, b, o)` 写进复用的 `mvpAll`（不再每帧 new Float32Array(16)）；`#wgCoord` 的 AZ / EL 读数只在变化时才写 DOM。
+- 想调手感：改 `patch_wg_smooth.py` 里 `NEW_LOOP` 的 `TAU_*` / `IDLE_FPS` 后重跑脚本。想回到旧版：`git checkout 9ac944d -- index.html`，或从 `portfolio/_backup/index-before-wg-smooth.html`、`index-src-before-wg-smooth.html` 还原。
+- 验收脚本：`Temp\test_wg_smooth.py`（14 项：离屏不画 / 空闲 40fps / 指针移动满帧 / 停住回落 / 点星开面板 / Esc / 快甩惯性约 73° 并按指数衰减 / 停稳 / 慢拖不甩 / 结束回 40fps / 滚走停 / 滚回继续 / 无报错）、`Temp\test_wg_hz.py`（240Hz vs 强制 60Hz 收拢时间对照）、`Temp\shot_wg_final.py`（桌面 / 移动端 / reduce 截图与检查）。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
