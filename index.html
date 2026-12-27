@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c090b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23ff5744'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f3ece0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Mono:wght@400;700&family=Anton&display=swap">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 @property --star-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -554,107 +554,140 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 .js .sec-en[data-reveal]{ transform: translateY(70px) scaleY(1.06); transform-origin: left bottom; transition: opacity .9s ease var(--delay, 0ms), transform 1.4s var(--ease) var(--delay, 0ms); }
 .js .sec-en[data-reveal].in-view{ transform: none; }
 
-/* ---------- About ---------- */
-.about{ position: relative; isolation: isolate; overflow: hidden; background: #0b090a; padding-top: clamp(82px, 8vw, 128px); padding-bottom: clamp(76px, 7vw, 116px); }
-.about-bg{ position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: clamp(700px, 60vw, 980px); overflow: hidden; pointer-events: none; background: #0b090a; }
-.about-bg__video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; opacity: .96; filter: saturate(1.05) contrast(1.05) brightness(1.02); transform: scale(1.02); }
-.about-bg.is-static{ background: #0b090a url("other/video/about-bg-poster.jpg") center / cover no-repeat; }
-.about-bg.is-static .about-bg__video{ display: none; }
-.about-bg::before{
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+/* ---------- About · Planet Jumping（行星门户） ---------- */
+.about{ position: relative; background: #0a0908; padding: 0; overflow: hidden; isolation: isolate; }
+.ap{
+  --ap-edge: clamp(18px, 3.5vw, 56px);
+  position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1120px;
+  overflow: hidden; background: #0a0908; isolation: isolate;
+  font-family: var(--sans); color: #f7f2ea;
+}
+.ap-bg{ position: absolute; inset: 0; z-index: 0; background: #0a0908 center / cover no-repeat; }
+.ap[data-stop="mars"] .ap-bg{ background-image: url("other/video/about-planet-mars-poster.jpg"); }
+.ap[data-stop="earth"] .ap-bg{ background-image: url("other/video/about-planet-earth-poster.jpg"); }
+.ap[data-stop="venus"] .ap-bg{ background-image: url("other/video/about-planet-venus-poster.jpg"); }
+.ap-bg__video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transform: scale(1.03); transition: opacity .95s ease; }
+.ap-bg__video.is-on{ opacity: 1; }
+.ap.is-reduce .ap-bg__video{ display: none; }
+.ap-shade{
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 9, 10, .84) 0%, rgba(11, 9, 10, .34) 14%, rgba(11, 9, 10, .06) 42%, rgba(11, 9, 10, .46) 78%, #0b090a 100%),
-    linear-gradient(90deg, rgba(11, 9, 10, .92) 0%, rgba(11, 9, 10, .78) 26%, rgba(11, 9, 10, .38) 48%, rgba(11, 9, 10, .04) 64%, rgba(11, 9, 10, .02) 84%, rgba(11, 9, 10, .2) 100%);
+    linear-gradient(180deg, rgba(8, 6, 6, .6) 0%, rgba(8, 6, 6, .2) 11%, rgba(8, 6, 6, 0) 24%, rgba(8, 6, 6, 0) 46%, rgba(8, 6, 6, .4) 68%, rgba(8, 6, 6, .86) 92%, #0a0908 100%),
+    linear-gradient(90deg, rgba(8, 6, 6, .56) 0%, rgba(8, 6, 6, .26) 20%, rgba(8, 6, 6, 0) 44%, rgba(8, 6, 6, 0) 70%, rgba(8, 6, 6, .24) 100%);
 }
-.about-bg::after{
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .22; mix-blend-mode: soft-light;
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .1) 0 1px, rgba(0, 0, 0, 0) 1px 4px);
-}
-.about::before{
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(16.6667% - 1px), rgba(243, 236, 224, .04) calc(16.6667% - 1px) 16.6667%);
-}
-.about .wrap{ position: relative; z-index: 2; }
-.about-grid{ display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: clamp(48px, 6vw, 112px); align-items: center; }
-.about-main{ position: relative; max-width: 760px; }
-.about-title{ font-family: var(--serif); font-weight: 900; font-size: clamp(33px, 3.95vw, 64px); line-height: 1.26; letter-spacing: .01em; margin-bottom: 30px; text-shadow: 0 2px 26px rgba(11, 9, 10, .55); }
-.about-main p{ max-width: 700px; margin-bottom: 0; font-size: clamp(16.5px, 1.22vw, 20px); line-height: 2.02; color: rgba(243, 236, 224, .82); text-shadow: 0 1px 18px rgba(11, 9, 10, .72); }
-.about-main .lead-p{ font-size: clamp(17px, 1.28vw, 21px); line-height: 1.98; color: rgba(243, 236, 224, .94); }
-.about-lead-mark{ color: var(--cream); }
-.about-lead-red{ color: var(--red); }
+.ap-canvas{ position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; display: block; pointer-events: none; }
 
-/* Dossier card · 双面档案卡 */
-.about-side{ min-width: 0; }
-.profile-stage{ position: relative; isolation: isolate; max-width: 560px; margin-left: auto; perspective: 1500px; perspective-origin: 50% 42%; }
-.profile-stage::before{
-  content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; top: 12%; bottom: 2%; border-radius: 40px;
-  background: radial-gradient(ellipse at 50% 58%, rgba(255, 87, 68, .22) 0%, rgba(255, 87, 68, .07) 42%, rgba(255, 87, 68, 0) 72%);
-  filter: blur(30px); opacity: .8; pointer-events: none;
+/* 顶部章节签名 */
+.ap-top{ position: absolute; z-index: 6; left: 0; right: 0; top: 0; padding-top: clamp(84px, 11.5vh, 116px); pointer-events: none; }
+.ap-top .sec-top{ border-top-color: rgba(255, 255, 255, .24); color: rgba(247, 242, 234, .7); text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+.ap-top .sec-no{ color: var(--red); }
+.ap-top .sec-rule{ background: linear-gradient(90deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .05)); }
+.ap-top .sec-side{ color: rgba(247, 242, 234, .48); }
+
+/* 左侧三个篇章 */
+.ap-list{ position: absolute; z-index: 5; left: var(--ap-edge); top: clamp(176px, 21.5vh, 264px); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.ap-stop{
+  display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 2px 6px 0; border: 0; background: none;
+  text-align: left; cursor: pointer; font-family: var(--sans); color: rgba(247, 242, 234, .7);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .55); transition: color .35s ease; -webkit-tap-highlight-color: transparent;
 }
-.profile-card{
-  --rx: 0deg; --ry: 0deg; --lift: 0px; --drag-x: 0px; --drag-y: 0px; --mx: 50%; --my: 30%; --glare: 0;
-  position: relative; width: 100%; cursor: pointer; outline: none; touch-action: manipulation;
-  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
-  transform: translate3d(var(--drag-x), var(--drag-y), var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 1s var(--ease);
+.ap-stop__dot{ flex: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .16), 0 0 16px rgba(255, 255, 255, .6); opacity: 0; transform: scale(.2); transition: opacity .4s ease, transform .55s var(--ease); }
+.ap-stop__no{ width: 15px; font: 9px/1 var(--mono); letter-spacing: .1em; opacity: .5; transform: translateY(-1px); }
+.ap-stop__en{ font-size: 14px; font-weight: 500; letter-spacing: .02em; transition: font-size .3s ease; }
+.ap-stop__cn{ margin-left: 1px; font-family: var(--serif); font-size: 12px; letter-spacing: .18em; opacity: .6; }
+.ap-stop:hover{ color: rgba(247, 242, 234, .94); }
+.ap-stop.is-active{ color: #fff; }
+.ap-stop.is-active .ap-stop__dot{ opacity: 1; transform: scale(1); }
+.ap-stop.is-active .ap-stop__en{ font-size: 17px; font-weight: 700; }
+.ap-stop.is-active .ap-stop__cn{ opacity: .95; color: #fff; }
+.ap-stop:focus-visible{ outline: 1px solid rgba(255, 255, 255, .6); outline-offset: 3px; border-radius: 6px; }
+
+/* 中央门户（真实画面由 canvas 绘制，按钮只提供锚点与交互） */
+.ap-portal-wrap{ position: absolute; z-index: 5; left: 50%; top: 50%; width: min(320px, 29vw); transform: translate(-50%, -55%); display: flex; flex-direction: column; gap: clamp(10px, 1.5vh, 14px); }
+.ap-portal-head{ display: flex; justify-content: space-between; align-items: baseline; padding: 0 6px; color: rgba(247, 242, 234, .95); text-shadow: 0 1px 12px rgba(0, 0, 0, .6); opacity: 0; }
+.ap-ph-k{ font: 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; opacity: .74; }
+.ap-ph-v{ display: inline-flex; align-items: baseline; gap: 7px; }
+.ap-ph-no{ font: 10px var(--mono); letter-spacing: .04em; opacity: .54; }
+.ap-portal-head strong{ font-family: var(--sans); font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+.ap-portal-head em{ font-style: normal; font-family: var(--serif); font-size: 13px; letter-spacing: .14em; opacity: .86; }
+.ap-portal{ position: relative; display: block; width: 100%; aspect-ratio: 320 / 350; margin: 0; padding: 0; border: 0; border-radius: 96px; background: transparent; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.ap-portal::after{ content: ""; position: absolute; inset: -12px; border-radius: 108px; border: 1px solid rgba(255, 255, 255, .55); opacity: 0; transform: scale(.985); transition: opacity .35s ease, transform .5s var(--ease); pointer-events: none; }
+.ap-portal:focus-visible::after{ opacity: 1; transform: none; }
+.ap-portal-hint{ position: absolute; left: 50%; top: 50%; transform: translate(-50%, -40%); padding: 9px 14px 9px 17px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; background: rgba(12, 9, 9, .32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font: 10px var(--mono); letter-spacing: .24em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .5s var(--ease); }
+.ap-portal:hover .ap-portal-hint, .ap-portal:focus-visible .ap-portal-hint{ opacity: 1; transform: translate(-50%, -50%); }
+
+/* 底部：篇章引言 + 巨型单词 / 右侧档案事实 */
+.ap-content{ position: absolute; z-index: 5; left: var(--ap-edge); right: var(--ap-edge); bottom: clamp(24px, 4.2vh, 46px); display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 4vw, 72px); pointer-events: none; }
+.ap-lead{ position: relative; min-width: 0; max-width: min(600px, calc(50vw - min(160px, 14.5vw) - 72px)); }
+.ap-chapter{ display: flex; align-items: center; gap: 10px; margin: 0 0 clamp(10px, 1.8vh, 18px); line-height: 1; color: rgba(247, 242, 234, .76); }
+.ap-chapter b{ font: 400 11px var(--mono); letter-spacing: .12em; color: var(--red); }
+.ap-chapter i{ font-style: normal; font-size: 11px; opacity: .42; }
+.ap-chapter span{ font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: .32em; color: rgba(247, 242, 234, .92); }
+.ap-tagline{ margin: 0 0 clamp(10px, 1.8vh, 20px); max-width: 100%; font-family: var(--serif); font-weight: 600; font-size: clamp(15.5px, 1.28vw, 21px); line-height: 1.86; letter-spacing: .015em; color: rgba(247, 242, 234, .97); text-shadow: 0 2px 24px rgba(0, 0, 0, .66), 0 1px 2px rgba(0, 0, 0, .45); }
+.ap-tagline .ap-motto{ color: #ffe1d5; }
+.ap-word{ margin: 0 0 -.05em -.022em; font-family: "Anton", Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif; font-weight: 400; font-size: clamp(96px, 19vw, 280px); line-height: .8; letter-spacing: .004em; color: #f8f3ea; white-space: nowrap; text-shadow: 0 26px 70px rgba(0, 0, 0, .45); transform: scaleX(.74); transform-origin: left bottom; -webkit-user-select: none; user-select: none; }
+.ap-facts{ flex: none; width: min(452px, 32vw); margin: 0 0 2px; font-size: clamp(13px, .98vw, 16px); color: rgba(247, 242, 234, .97); text-shadow: 0 1px 16px rgba(0, 0, 0, .62); }
+.ap-fact{ display: grid; grid-template-columns: clamp(92px, 7.4vw, 128px) minmax(0, 1fr); gap: 14px; align-items: baseline; padding: clamp(7px, 1.15vh, 11px) 0; border-bottom: 1px solid rgba(255, 255, 255, .36); }
+.ap-fact:last-child{ border-bottom-color: transparent; }
+.ap-fact dt{ display: flex; align-items: baseline; gap: 7px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.ap-fact dt i{ font: 400 9px var(--mono); font-style: normal; letter-spacing: .16em; opacity: .55; }
+.ap-fact dd{ margin: 0; line-height: 1.6; }
+.ap-fact dd em{ margin-left: 3px; font: 10px var(--mono); font-style: normal; letter-spacing: .14em; opacity: .62; white-space: nowrap; }
+
+/* 隐藏的媒体源（只给 canvas 取帧，不在布局里显示） */
+.ap-portal-media, .ap-transition{ position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* 进场 / 转场状态 */
+.ap-list, .ap-portal-wrap, .ap-content{ transition: opacity .5s ease, filter .5s ease; }
+.ap:not(.is-ready) .ap-list, .ap:not(.is-ready) .ap-portal-wrap, .ap:not(.is-ready) .ap-content{ opacity: 0; }
+.ap.is-ready .ap-portal-head{ animation: ap-cap-in .9s var(--ease) .12s both; }
+.ap.is-ready .ap-list{ animation: ap-side-in .95s var(--ease) .42s both; }
+.ap.is-traveling .ap-portal-wrap, .ap.is-traveling .ap-content{ opacity: 0 !important; filter: blur(10px); }
+.ap.is-traveling .ap-portal{ pointer-events: none; }
+.ap.is-entering .ap-chapter{ animation: ap-rise .8s var(--ease) both; }
+.ap.is-entering .ap-tagline{ animation: ap-rise .86s var(--ease) .08s both; }
+.ap.is-entering .ap-word{ animation: ap-word-in 1.15s var(--ease) .03s both; }
+.ap.is-entering .ap-fact{ animation: ap-rise .78s var(--ease) both; }
+.ap.is-entering .ap-fact:nth-child(1){ animation-delay: .32s; }
+.ap.is-entering .ap-fact:nth-child(2){ animation-delay: .42s; }
+.ap.is-entering .ap-fact:nth-child(3){ animation-delay: .52s; }
+.ap.is-entering .ap-fact:nth-child(4){ animation-delay: .62s; }
+@keyframes ap-cap-in{ from{ opacity: 0; filter: blur(7px); transform: translateY(20px); } to{ opacity: 1; filter: blur(0); transform: none; } }
+@keyframes ap-side-in{ from{ opacity: 0; filter: blur(8px); translate: -18px 0; } to{ opacity: 1; filter: blur(0); translate: 0 0; } }
+@keyframes ap-rise{ from{ opacity: 0; filter: blur(8px); transform: translateY(20px); } to{ opacity: 1; filter: blur(0); transform: none; } }
+@keyframes ap-word-in{ from{ opacity: 0; filter: blur(14px); translate: -34px 44px; } to{ opacity: 1; filter: blur(0); translate: 0 0; } }
+
+@media (max-width: 1180px){
+  .ap-word{ font-size: clamp(96px, 19vw, 250px); }
+  .ap-tagline{ font-size: clamp(13.2px, 1.34vw, 18.5px); }
+  .ap-facts{ width: min(410px, 34vw); }
 }
-.profile-stage:hover .profile-card{ --lift: 12px; }
-.profile-card.is-tilting{ transition: transform .18s ease-out; }
-.profile-card.is-dragging{ transition: none; cursor: grabbing; --lift: 18px; }
-.profile-card:focus-visible .profile-card__face{ box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--red), 0 42px 80px -34px rgba(0, 0, 0, .92); }
-.profile-card__flip{ display: grid; transform-style: preserve-3d; transition: transform .95s var(--ease); }
-.profile-card.is-flipped .profile-card__flip{ transform: rotateY(180deg); }
-.profile-card__face{
-  grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; gap: 22px; min-height: 100%;
-  padding: clamp(26px, 2.4vw, 36px); overflow: hidden; border-radius: 22px;
-  border: 1px solid rgba(243, 236, 224, .17);
-  background:
-    radial-gradient(120% 78% at 100% 0%, rgba(255, 87, 68, .11) 0%, rgba(255, 87, 68, 0) 54%),
-    linear-gradient(152deg, #1c1517 0%, #130f11 48%, #0d0a0c 100%);
-  box-shadow: inset 0 1px 0 rgba(243, 236, 224, .09), 0 42px 80px -34px rgba(0, 0, 0, .92), 0 18px 34px -24px rgba(0, 0, 0, .8);
-  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+@media (max-width: 900px){
+  .ap{ height: auto; min-height: 100vh; min-height: 100svh; max-height: none; display: flex; flex-direction: column; padding-bottom: 40px; }
+  .ap-top{ position: static; left: auto; right: auto; top: auto; width: min(100% - 32px, 1700px); margin: 0 auto; padding-top: 88px; }
+  .ap-list{ display: none; }
+  .ap-portal-wrap{ position: relative; left: auto; top: auto; transform: none; width: min(264px, 40vw); margin: clamp(26px, 5.5vh, 56px) auto clamp(26px, 5vh, 44px); }
+  .ap-content{ position: relative; left: auto; right: auto; bottom: auto; display: block; padding: 0 16px; }
+  .ap-lead{ max-width: none; }
+  .ap-chapter{ margin-bottom: 12px; }
+  .ap-tagline{ max-width: 640px; font-size: 16px; line-height: 1.86; margin-bottom: 14px; }
+  .ap-word{ font-size: clamp(92px, 16vw, 156px); margin-bottom: -2px; }
+  .ap-facts{ width: min(100%, 540px); margin-top: 22px; font-size: 13.5px; }
+  .ap-fact{ grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
+  .ap-fact dt i{ display: none; }
 }
-.profile-card__face::after{
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 246, 236, .2) 0%, rgba(255, 87, 68, .11) 26%, rgba(255, 87, 68, 0) 62%);
-  opacity: var(--glare); transition: opacity .45s ease;
+@media (max-width: 600px){
+  .ap-top{ padding-top: 78px; }
+  .ap-portal-wrap{ width: min(236px, 58vw); }
+  .ap-tagline{ font-size: 15px; }
+  .ap-word{ font-size: clamp(84px, 25vw, 150px); }
+  .ap-fact{ grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
 }
-.profile-card__back{ transform: rotateY(180deg); justify-content: space-between; }
-.profile-card__back .pc-facts{ border-top: 0; }
-.profile-card__back .pc-bottom{ margin-top: 0; }
-.profile-card:not(.is-flipped) .profile-card__back{ pointer-events: none; }
-.profile-card.is-flipped .profile-card__front{ pointer-events: none; }
-.pc-top{ display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(243, 236, 224, .13); font: 9.5px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted); }
-.pc-kicker{ display: inline-flex; align-items: center; gap: 9px; color: rgba(243, 236, 224, .62); }
-.pc-kicker::before{ content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(255, 87, 68, .13); }
-.pc-no{ color: var(--red); letter-spacing: .12em; white-space: nowrap; }
-.pc-id{ display: flex; flex-direction: column; gap: 8px; }
-.pc-role{ font: 10.5px/1.5 var(--mono); letter-spacing: .1em; color: rgba(243, 236, 224, .6); }
-.pc-name{ margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(46px, 4.1vw, 68px); line-height: 1.05; letter-spacing: .04em; color: var(--cream); }
-.pc-en{ font: 10px/1.4 var(--mono); letter-spacing: .3em; color: var(--red); }
-.pc-facts{ display: flex; flex-direction: column; margin: 0; border-top: 1px solid rgba(243, 236, 224, .13); }
-.pc-fact{ display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(243, 236, 224, .11); }
-.pc-fact dt{ font: 9px/1.6 var(--mono); letter-spacing: .11em; color: var(--faint); }
-.pc-fact dd{ margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(16px, 1.22vw, 19px); line-height: 1.55; letter-spacing: .01em; color: var(--cream); text-wrap: pretty; }
-.pc-quote{ margin: 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--red); font-family: var(--serif); font-size: clamp(15.5px, 1.15vw, 17.5px); line-height: 1.82; color: rgba(243, 236, 224, .9); }
-.pc-quote small{ display: block; margin-top: 8px; font: 9px/1.6 var(--mono); letter-spacing: .05em; color: var(--muted); }
-.pc-tools{ display: flex; flex-direction: column; gap: 12px; }
-.pc-tools-label{ font: 9px/1.5 var(--mono); letter-spacing: .14em; color: var(--red); }
-.pc-tools ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
-.pc-tools li{ padding: 6px 11px; border: 1px solid rgba(243, 236, 224, .16); border-radius: 999px; font: 10px/1.4 var(--mono); letter-spacing: .02em; color: rgba(243, 236, 224, .78); background: rgba(243, 236, 224, .025); transition: border-color .3s, color .3s, background .3s; }
-.pc-tools li:hover{ border-color: rgba(255, 87, 68, .62); color: var(--cream); background: rgba(255, 87, 68, .08); }
-.pc-bottom{ display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 4px; }
-.pc-tag{ padding-bottom: 4px; font: 9px/1.5 var(--mono); letter-spacing: .16em; color: rgba(243, 236, 224, .42); }
-.pc-seal{ position: relative; flex: none; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 87, 68, .78); color: var(--red); font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1; transform: rotate(-8deg); box-shadow: inset 0 0 0 3px rgba(255, 87, 68, .1); opacity: .92; }
-.pc-seal::before{ content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px dashed rgba(255, 87, 68, .45); }
-.pc-seal--back{ font-size: 15px; letter-spacing: .04em; transform: rotate(7deg); }
-.profile-hint{ display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 22px 6px 0 0; font: 9.5px/1.5 var(--mono); letter-spacing: .12em; color: var(--muted); }
-.profile-hint i{ width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(255, 87, 68, .13); animation: hintPulse 2.6s ease-in-out infinite; }
-.profile-hint .ph-back{ display: none; }
-.profile-card.is-flipped ~ .profile-hint .ph-front{ display: none; }
-.profile-card.is-flipped ~ .profile-hint .ph-back{ display: inline; }
-@keyframes hintPulse{ 0%, 100%{ box-shadow: 0 0 0 3px rgba(255, 87, 68, .14); } 50%{ box-shadow: 0 0 0 6px rgba(255, 87, 68, .02); } }
-@media (hover: none), (pointer: coarse){ .profile-hint .hint-drag{ display: none; } }
+@media (max-height: 700px) and (min-width: 901px){
+  .ap-top{ padding-top: 76px; }
+  .ap-word{ font-size: clamp(88px, 17vw, 220px); }
+  .ap-tagline{ line-height: 1.7; margin-bottom: 8px; }
+}
 
 /* ---------- Work ---------- */
 .work{ background: #0b090a; padding-top: clamp(92px, 9vw, 150px); padding-bottom: clamp(64px, 6vw, 100px); }
@@ -1209,8 +1242,6 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px){
   .hero-title{ font-size: clamp(52px, 6vw, 84px); }
-  .about-grid{ gap: clamp(32px, 4.5vw, 64px); }
-  .profile-card__face{ padding: 28px; gap: 19px; }
   .console-metrics{ gap: 10px; }
   .blush-track{ width: 48px; }
 }
@@ -1237,17 +1268,6 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
   .hero-foot{ position: static; flex: none; padding-top: 6px; padding-bottom: 16px; }
   .hero-overlay{ background: linear-gradient(180deg, rgba(10, 7, 9, .95) 0%, rgba(10, 7, 9, .84) 24%, rgba(10, 7, 9, .62) 50%, rgba(10, 7, 9, .78) 80%, rgba(11, 9, 10, .99) 100%); }
   .bg-video{ object-position: 58% 48%; }
-  .about-grid{ grid-template-columns: 1fr; gap: 40px; }
-  .about-main{ max-width: 720px; }
-  .about-bg{ height: clamp(680px, 96vw, 880px); }
-  .about-bg__video{ object-position: 50% 42%; opacity: .92; filter: saturate(1.05) contrast(1.05) brightness(1); }
-  .about-bg::before{
-    background:
-      linear-gradient(180deg, rgba(11, 9, 10, .9) 0%, rgba(11, 9, 10, .52) 18%, rgba(11, 9, 10, .3) 46%, rgba(11, 9, 10, .7) 82%, #0b090a 100%),
-      linear-gradient(90deg, rgba(11, 9, 10, .42) 0%, rgba(11, 9, 10, .12) 50%, rgba(11, 9, 10, .34) 100%);
-  }
-  .about-side{ width: 100%; max-width: 520px; }
-  .profile-stage{ margin: 0 auto; }
   .work-intro{ grid-template-columns: 1fr; gap: 18px; align-items: start; }
   .work-intro p{ max-width: 640px; }
   .project.is-featured, .project.is-wide{ grid-template-columns: 1fr; }
@@ -1279,17 +1299,6 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 @media (max-width: 760px){
   .project-grid{ grid-template-columns: 1fr; }
   .sec-side{ display: none; }
-  .about-main p{ font-size: 15px; line-height: 1.92; }
-  .about-main .lead-p{ font-size: 17px; line-height: 1.9; }
-  .profile-card__face{ padding: 24px 22px; gap: 18px; border-radius: 18px; }
-  .pc-name{ font-size: 46px; }
-  .pc-fact{ grid-template-columns: 94px minmax(0, 1fr); gap: 10px; padding: 11px 0; }
-  .pc-fact dd{ font-size: 16px; }
-  .pc-quote{ padding-left: 13px; font-size: 15.5px; }
-  .pc-seal{ width: 46px; height: 46px; font-size: 20px; }
-  .pc-seal--back{ font-size: 13px; }
-  .pc-tools li{ padding: 5px 9px; font-size: 9.5px; }
-  .profile-hint{ justify-content: center; margin: 18px 0 0; }
 }
 @media (max-width: 600px){
   .wrap{ width: min(100% - 32px, 1700px); }
@@ -1326,26 +1335,6 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
   .sec-top{ gap: 10px; font-size: 9px; letter-spacing: .08em; }
   .sec-en{ font-size: clamp(54px, 17vw, 110px); margin-bottom: 22px; }
   .work .sec-en{ font-size: clamp(58px, 19vw, 130px); margin-bottom: 24px; }
-  .about-bg{ height: 620px; }
-  .about-bg__video{ object-position: 50% 40%; opacity: .9; filter: saturate(1.05) contrast(1.05) brightness(.98); }
-  .about-bg::before{
-    background:
-      linear-gradient(180deg, rgba(11, 9, 10, .91) 0%, rgba(11, 9, 10, .55) 20%, rgba(11, 9, 10, .34) 48%, rgba(11, 9, 10, .74) 84%, #0b090a 100%),
-      linear-gradient(90deg, rgba(11, 9, 10, .4) 0%, rgba(11, 9, 10, .1) 50%, rgba(11, 9, 10, .32) 100%);
-  }
-  .about-title{ font-size: 32px; margin-bottom: 22px; }
-  .about-main p{ font-size: 14.5px; line-height: 1.9; }
-  .about-main .lead-p{ font-size: 16.5px; line-height: 1.88; }
-  .profile-card__face{ padding: 22px 18px; gap: 17px; }
-  .pc-name{ font-size: 42px; }
-  .pc-top{ font-size: 8.5px; letter-spacing: .1em; }
-  .pc-role{ font-size: 9.5px; letter-spacing: .06em; }
-  .pc-fact{ grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
-  .pc-fact dt{ font-size: 8.5px; letter-spacing: .06em; }
-  .pc-fact dd{ font-size: 15px; }
-  .pc-quote{ font-size: 15px; line-height: 1.8; }
-  .about-main{ max-width: none; }
-  .about-side{ max-width: 440px; margin: 0 auto; }
   .work-intro h2{ font-size: 29px; }
   .work-intro p{ font-size: 13.5px; }
   .project.is-featured .project-body, .project-grid .project-body, .project.is-wide .project-body{ padding: 21px 18px 23px; }
@@ -1410,8 +1399,6 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
   .dome-sphere{ transition: none !important; }
   .dome-enlarge, .dome-scrim, .dome-close, .dome-meta{ transition: none !important; }
   .project-media img{ translate: 0 0 !important; }
-  .about-bg__video{ display: none !important; }
-  .about-bg{ background: #0b090a url("other/video/about-bg-poster.jpg") center / cover no-repeat; }
 }
 /* ================= WORK / GALAXY 模块样式 ================= */
   .wg{ position:relative; }
@@ -1887,62 +1874,57 @@ body.is-loaded .stage-hint{ animation: hintFloat 3.4s ease-in-out 2.2s infinite;
 
   <!-- ============ ABOUT ============ -->
   <section class="section about" id="about" data-section="about" aria-labelledby="aboutTitle">
-    <div class="about-bg" id="aboutBg" aria-hidden="true">
-      <video class="about-bg__video" id="aboutBgVideo" autoplay muted loop playsinline preload="metadata" poster="other/video/about-bg-poster.jpg" tabindex="-1" disablepictureinpicture>
-        <source media="(max-width: 760px)" src="other/video/about-bg-mobile.mp4" type="video/mp4">
-        <source src="other/video/about-bg.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="wrap">
-      <div class="sec-top"><span class="sec-no">01</span><span>ABOUT / 关于我</span><span class="sec-rule" aria-hidden="true"></span><span class="sec-side">新闻 · 代码 · 视觉</span></div>
-
-      <div class="about-grid">
-        <div class="about-main">
-          <div class="sec-en" data-reveal>ABOUT<span class="en-dot">.</span></div>
-          <h2 class="about-title" id="aboutTitle" data-reveal style="--delay:60ms">在新闻与代码之间，<br>做<span class="serif-red">有体温</span>的叙事。</h2>
-          <p class="lead-p" data-reveal style="--delay:100ms">我是董润曦，西北大学新闻学院网络与新媒体专业 2025 级本科生。我做的东西大多从一个<span class="about-lead-mark">具体问题</span>出发：黄河九省如何协同治理、沉默的螺旋如何被亲身体验、一张脸能不能被拖出表情——然后用网页、数据和一点代码，把它们变成可以被点击、拖动和读完的作品。课程之外，我喜欢文学、哲学和历史；写博客、做复盘，是我把一件事真正想清楚的方式。</p>
-        </div>
-
-        <aside class="about-side" data-reveal style="--delay:140ms" aria-label="人物档案卡">
-          <div class="profile-stage">
-            <div class="profile-card" id="profileCard" role="button" tabindex="0" aria-pressed="false" aria-describedby="profileHint" aria-label="人物档案卡正面：学校、坐标与方向。点击或按回车翻到背面">
-              <div class="profile-card__flip">
-                <div class="profile-card__face profile-card__front" data-face="front">
-                  <div class="pc-top"><span class="pc-kicker">PROFILE / 人物档案</span><span class="pc-no">CARD · 01</span></div>
-                  <div class="pc-id">
-                    <span class="pc-role">网络与新媒体 · 2025 级本科</span>
-                    <h3 class="pc-name">董润曦</h3>
-                    <span class="pc-en">DONG RUNXI</span>
-                  </div>
-                  <dl class="pc-facts">
-                    <div class="pc-fact"><dt>学校 / SCHOOL</dt><dd>西北大学 · 新闻学院</dd></div>
-                    <div class="pc-fact"><dt>坐标 / BASE</dt><dd>陕西 · 西安</dd></div>
-                    <div class="pc-fact"><dt>方向 / FOCUS</dt><dd>数据新闻 · 交互叙事 · 视觉设计</dd></div>
-                  </dl>
-                  <blockquote class="pc-quote">“写具体的事，不写空话，不确定的地方直接标出来。”<small>— 博客写作三条规矩之一</small></blockquote>
-                  <div class="pc-bottom"><span class="pc-tag">FILE · ABOUT / 2026</span><span class="pc-seal" aria-hidden="true">董</span></div>
-                </div>
-                <div class="profile-card__face profile-card__back" data-face="back" aria-hidden="true">
-                  <div class="pc-top"><span class="pc-kicker">DOSSIER / 档案背面</span><span class="pc-no">CARD · 02</span></div>
-                  <dl class="pc-facts">
-                    <div class="pc-fact"><dt>近况 / NOW</dt><dd>持续做网页实验，把想法做成作品</dd></div>
-                    <div class="pc-fact"><dt>兴趣 / LIKES</dt><dd>文学 · 哲学 · 历史 · 电影</dd></div>
-                  </dl>
-                  <div class="pc-tools">
-                    <span class="pc-tools-label">工具箱 / TOOLBOX</span>
-                    <ul>
-                      <li>WebGL</li><li>Three.js</li><li>ECharts</li><li>HTML / CSS / JS</li><li>Astro</li><li>Jekyll</li><li>GitHub Actions</li><li>视频剪辑</li><li>AI 创作</li>
-                    </ul>
-                  </div>
-                  <div class="pc-bottom"><span class="pc-tag">END OF DOSSIER</span><span class="pc-seal pc-seal--back" aria-hidden="true">档案</span></div>
-                </div>
-              </div>
-            </div>
-            <p class="profile-hint" id="profileHint"><i aria-hidden="true"></i><span class="ph-face"><span class="ph-front"><span class="hint-drag">按住拖动 · </span>点击翻面</span><span class="ph-back">点击翻回正面</span></span></p>
-            <span class="sr-only" id="profileStatus" aria-live="polite"></span>
-          </div>
-        </aside>
+    <div class="ap" id="apStage" data-stop="mars">
+      <div class="ap-bg" aria-hidden="true">
+        <video class="ap-bg__video is-on" id="apBgMars" muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture>
+          <source src="other/video/about-planet-mars.mp4" type="video/mp4">
+        </video>
+        <video class="ap-bg__video" id="apBgEarth" muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture>
+          <source src="other/video/about-planet-earth.mp4" type="video/mp4">
+        </video>
+        <video class="ap-bg__video" id="apBgVenus" muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture>
+          <source src="other/video/about-planet-venus.mp4" type="video/mp4">
+        </video>
       </div>
+      <div class="ap-shade" aria-hidden="true"></div>
+      <canvas class="ap-canvas" id="apCanvas" aria-hidden="true"></canvas>
+
+      <div class="wrap ap-top">
+        <div class="sec-top"><span class="sec-no">01</span><span>ABOUT / 关于我</span><span class="sec-rule" aria-hidden="true"></span><span class="sec-side">新闻 · 代码 · 视觉</span></div>
+      </div>
+
+      <h2 class="sr-only" id="aboutTitle">关于我：在新闻与代码之间，做有体温的叙事。</h2>
+
+      <nav class="ap-list" aria-label="关于我的三个篇章">
+        <button class="ap-stop is-active" type="button" data-go="mars" aria-current="true"><span class="ap-stop__dot" aria-hidden="true"></span><span class="ap-stop__no">01</span><span class="ap-stop__en">Mars</span><span class="ap-stop__cn">出发</span></button>
+        <button class="ap-stop" type="button" data-go="earth"><span class="ap-stop__dot" aria-hidden="true"></span><span class="ap-stop__no">02</span><span class="ap-stop__en">Earth</span><span class="ap-stop__cn">现在</span></button>
+        <button class="ap-stop" type="button" data-go="venus"><span class="ap-stop__dot" aria-hidden="true"></span><span class="ap-stop__no">03</span><span class="ap-stop__en">Venus</span><span class="ap-stop__cn">行囊</span></button>
+      </nav>
+
+      <div class="ap-portal-wrap" id="apPortalWrap">
+        <div class="ap-portal-head" aria-hidden="true"><span class="ap-ph-k">Next</span><span class="ap-ph-v"><span class="ap-ph-no" id="apNextNo">[02]</span><strong id="apNextName">Earth</strong><em id="apNextCn">现在</em></span></div>
+        <button class="ap-portal" id="apPortal" type="button" aria-label="穿越到下一站：Earth · 现在">
+          <span class="ap-portal-hint" aria-hidden="true">点击穿越</span>
+        </button>
+      </div>
+
+      <div class="ap-content" id="apContent" aria-live="polite">
+        <div class="ap-lead">
+          <p class="ap-chapter"><b id="apNo">01</b><i aria-hidden="true">—</i><span id="apCn">出发</span></p>
+          <p class="ap-tagline" id="apTagline">我是董润曦，西北大学新闻学院网络与新媒体专业<br>2025 级本科生。<br><span class="ap-motto">在新闻与代码之间，做有体温的叙事。</span></p>
+          <div class="ap-word" id="apWord" aria-hidden="true">MARS</div>
+        </div>
+        <dl class="ap-facts" id="apFacts">
+          <div class="ap-fact"><dt>姓名<i>NAME</i></dt><dd>董润曦<em>DONG RUNXI</em></dd></div>
+          <div class="ap-fact"><dt>学校<i>SCHOOL</i></dt><dd>西北大学 · 新闻学院</dd></div>
+          <div class="ap-fact"><dt>年级<i>GRADE</i></dt><dd>网络与新媒体 · 2025 级本科</dd></div>
+          <div class="ap-fact"><dt>坐标<i>BASE</i></dt><dd>陕西 · 西安</dd></div>
+        </dl>
+      </div>
+
+      <video class="ap-portal-media" id="apPortalVideo" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <img class="ap-portal-media" id="apPortalImage" alt="" aria-hidden="true">
+      <video class="ap-transition" id="apTransition" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
     </div>
   </section>
 
@@ -4854,47 +4836,6 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
     }
   }
 
-  /* ---------- About background video ---------- */
-  var aboutBg = document.getElementById('aboutBg');
-  var aboutBgVideo = document.getElementById('aboutBgVideo');
-  var aboutBgInView = false;
-
-  function tryPlayAboutVideo() {
-    if (!aboutBgVideo || reduceMotion) return;
-    if (!aboutBgInView || document.hidden) return;
-    var p = aboutBgVideo.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-
-  function initAboutVideo() {
-    if (!aboutBgVideo || !aboutBg) return;
-    aboutBgVideo.muted = true;
-    aboutBgVideo.loop = true;
-    aboutBgVideo.playsInline = true;
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
-    if (reduceMotion || saveData) {
-      aboutBgVideo.pause();
-      aboutBgVideo.removeAttribute('autoplay');
-      aboutBg.classList.add('is-static');
-      return;
-    }
-    aboutBgVideo.addEventListener('canplay', tryPlayAboutVideo);
-    aboutBgVideo.addEventListener('loadeddata', tryPlayAboutVideo);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        aboutBgInView = entries[0].isIntersecting;
-        if (aboutBgInView) tryPlayAboutVideo(); else aboutBgVideo.pause();
-      }, { threshold: 0.12 }).observe(aboutBg);
-    } else {
-      aboutBgInView = true;
-      tryPlayAboutVideo();
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) aboutBgVideo.pause();
-      else if (aboutBgInView) tryPlayAboutVideo();
-    });
-  }
-
   /* ---------- Mobile menu ---------- */
   var menuToggle = document.getElementById('menuToggle');
   var mobileMenu = document.getElementById('mobileMenu');
@@ -5749,139 +5690,493 @@ void main() { mainImage(gl_FragColor, gl_FragCoord.xy); }
     }, { passive: true });
   }
 
-  /* ---------- About · 双面档案卡 ---------- */
-  function initAboutCard() {
-    var card = document.getElementById('profileCard');
-    if (!card) return;
-    var status = document.getElementById('profileStatus');
-    var front = card.querySelector('[data-face="front"]');
-    var back = card.querySelector('[data-face="back"]');
-    var flipped = false, pressed = false, moved = false, suppressClick = false, activeId = null;
-    var sx = 0, sy = 0, baseRx = 0, baseRy = 0;
-    var finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  /* ---------- About · 行星门户（Planet Jumping 移植：真实地貌视频 + Canvas2D 门户遮罩 + 3D 视差） ---------- */
+  function initAboutPlanet() {
+    var ap = document.getElementById('apStage');
+    var canvas = document.getElementById('apCanvas');
+    var portalBtn = document.getElementById('apPortal');
+    var portalVideo = document.getElementById('apPortalVideo');
+    var portalImage = document.getElementById('apPortalImage');
+    var transition = document.getElementById('apTransition');
+    if (!ap || !canvas || !portalBtn || !portalVideo || !portalImage || !transition) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+    var DIR = 'other/video/';
+    var reduce = !!reduceMotion;
+    var bgV = {
+      mars: document.getElementById('apBgMars'),
+      earth: document.getElementById('apBgEarth'),
+      venus: document.getElementById('apBgVenus')
+    };
+    var elNo = document.getElementById('apNo'), elCn = document.getElementById('apCn');
+    var elTag = document.getElementById('apTagline'), elWord = document.getElementById('apWord'), elFacts = document.getElementById('apFacts');
+    var elNextNo = document.getElementById('apNextNo'), elNextName = document.getElementById('apNextName'), elNextCn = document.getElementById('apNextCn');
+    var stopBtns = ap.querySelectorAll('.ap-stop');
 
-    function setFlip(next, announce) {
-      flipped = !!next;
-      card.classList.toggle('is-flipped', flipped);
-      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-      card.setAttribute('aria-label', flipped
-        ? '人物档案卡背面：近况、兴趣与工具箱。点击或按回车翻回正面'
-        : '人物档案卡正面：学校、坐标与方向。点击或按回车翻到背面');
-      if (front) front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
-      if (back) back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
-      if (status && announce) status.textContent = flipped
-        ? '已翻到档案卡背面：近况、兴趣与工具箱。'
-        : '已回到档案卡正面：学校、坐标与方向。';
-    }
-
-    function tiltFromPointer(e) {
-      var r = card.getBoundingClientRect();
-      var px = clamp((e.clientX - r.left) / Math.max(1, r.width), 0, 1);
-      var py = clamp((e.clientY - r.top) / Math.max(1, r.height), 0, 1);
-      card.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
-      card.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
-      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-      card.style.setProperty('--glare', (0.5 + 0.35 * (1 - Math.min(1, Math.hypot(px - 0.5, py - 0.5) * 1.6))).toFixed(2));
-    }
-
-    function restTilt() {
-      card.classList.remove('is-tilting', 'is-dragging');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-      card.style.setProperty('--drag-x', '0px');
-      card.style.setProperty('--drag-y', '0px');
-      card.style.setProperty('--glare', '0');
-    }
-
-    card.addEventListener('click', function () {
-      if (suppressClick) return;
-      setFlip(!flipped, true);
-    });
-
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (!e.repeat) setFlip(!flipped, true);
-      } else if (e.key === 'Escape' && flipped) {
-        e.preventDefault();
-        setFlip(false, true);
+    /* 三个篇章：文案全部来自「关于我」原文，只改排版 */
+    var STOPS = {
+      mars: {
+        word: 'MARS', no: '01', cn: '出发',
+        next: 'earth', nextNo: '[02]', nextName: 'Earth', nextCn: '现在',
+        video: 'about-planet-mars.mp4',
+        portalVideo: 'about-planet-earth.mp4', still: 'about-planet-earth-poster.jpg',
+        tagline: '我是董润曦，西北大学新闻学院网络与新媒体专业<br>2025 级本科生。<br><span class="ap-motto">在新闻与代码之间，做有体温的叙事。</span>',
+        facts: [
+          ['姓名', 'NAME', '董润曦<em>DONG RUNXI</em>'],
+          ['学校', 'SCHOOL', '西北大学 · 新闻学院'],
+          ['年级', 'GRADE', '网络与新媒体 · 2025 级本科'],
+          ['坐标', 'BASE', '陕西 · 西安']
+        ]
+      },
+      earth: {
+        word: 'EARTH', no: '02', cn: '现在',
+        next: 'venus', nextNo: '[03]', nextName: 'Venus', nextCn: '行囊',
+        video: 'about-planet-earth.mp4',
+        portalVideo: 'about-planet-venus.mp4', still: 'about-planet-venus-poster.jpg',
+        tagline: '我做的东西大多从一个具体问题出发：黄河九省如何协同治理、沉默的螺旋如何被亲身体验、一张脸能不能被拖出表情——然后用网页、数据和一点代码，把它们变成可以被点击、拖动和读完的作品。',
+        facts: [
+          ['在做', 'NOW', '持续做网页实验，把想法做成作品'],
+          ['方向', 'FOCUS', '数据新闻 · 交互叙事 · 视觉设计'],
+          ['方法', 'WAY', '从具体问题出发，用网页、数据和代码回答它'],
+          ['信条', 'CREED', '写具体的事，不写空话，不确定的地方直接标出来']
+        ]
+      },
+      venus: {
+        word: 'VENUS', no: '03', cn: '行囊',
+        next: 'mars', nextNo: '[01]', nextName: 'Mars', nextCn: '出发',
+        video: 'about-planet-venus.mp4',
+        portalImage: 'about-planet-orbit.jpg', still: 'about-planet-orbit.jpg',
+        tagline: '课程之外，我喜欢文学、哲学和历史；写博客、做复盘，是我把一件事真正想清楚的方式。',
+        facts: [
+          ['兴趣', 'LIKES', '文学 · 哲学 · 历史 · 电影'],
+          ['工具箱', 'TOOLBOX', 'WebGL · Three.js · ECharts'],
+          ['工程', 'CODE', 'HTML / CSS / JS · Astro · Jekyll · GitHub Actions'],
+          ['创作', 'MAKE', '视频剪辑 · AI 创作 · 写作 · 复盘']
+        ]
       }
-    });
+    };
 
-    if (finePointer && !reduceMotion) {
-      card.addEventListener('pointerdown', function (e) {
-        if (e.pointerType !== 'mouse' || e.button !== 0) return;
-        pressed = true; moved = false; activeId = e.pointerId;
-        sx = e.clientX; sy = e.clientY;
-        baseRx = parseFloat(card.style.getPropertyValue('--rx')) || 0;
-        baseRy = parseFloat(card.style.getPropertyValue('--ry')) || 0;
-        card.classList.add('is-tilting');
-        try { card.setPointerCapture(e.pointerId); } catch (err) {}
-      });
+    var current = 'mars', busy = false, introStarted = false, visible = false, hidden = false, primed = false;
+    var hasFrozen = false, transitionActive = false, expansion = 0, maskScale = reduce ? 1 : 0, canvasAlpha = 1;
+    var targetX = 0, targetY = 0, rotX = 0, rotY = 0, ptrX = .5, ptrY = .36, glare = 0, glareT = 0;
+    var W = 1, H = 1, DPR = 1, running = false, raf = 0, lastT = 0, portalSrc = '';
+    var scene = document.createElement('canvas'), sctx = scene.getContext('2d');
+    if (reduce) ap.classList.add('is-reduce');
 
-      card.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        if (pressed && e.pointerId === activeId) {
-          var dx = e.clientX - sx, dy = e.clientY - sy;
-          if (!moved && Math.hypot(dx, dy) > 5) {
-            moved = true;
-            card.classList.add('is-dragging');
-            card.classList.remove('is-tilting');
-          }
-          if (moved) {
-            e.preventDefault();
-            card.style.setProperty('--rx', clamp(baseRx - dy * 0.12, -13, 13).toFixed(2) + 'deg');
-            card.style.setProperty('--ry', clamp(baseRy + dx * 0.16, -17, 17).toFixed(2) + 'deg');
-            card.style.setProperty('--drag-x', clamp(dx * 0.08, -10, 10).toFixed(2) + 'px');
-            card.style.setProperty('--drag-y', clamp(dy * 0.08, -8, 8).toFixed(2) + 'px');
-          } else {
-            tiltFromPointer(e);
-          }
-          return;
-        }
-        if (!pressed) {
-          card.classList.add('is-tilting');
-          tiltFromPointer(e);
-        }
-      });
-
-      function endPress(e) {
-        if (!pressed || (e && e.pointerId !== activeId)) return;
-        pressed = false;
-        try { if (activeId !== null && card.hasPointerCapture(activeId)) card.releasePointerCapture(activeId); } catch (err) {}
-        activeId = null;
-        if (moved) {
-          suppressClick = true;
-          window.setTimeout(function () { suppressClick = false; }, 60);
-          card.classList.remove('is-dragging');
-          card.classList.add('is-tilting');
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
-          card.style.setProperty('--drag-x', '0px');
-          card.style.setProperty('--drag-y', '0px');
-        }
-        moved = false;
-      }
-      card.addEventListener('pointerup', endPress);
-      card.addEventListener('pointercancel', endPress);
-      card.addEventListener('pointerleave', function () {
-        if (!pressed) restTilt();
-      });
-      window.addEventListener('blur', function () {
-        pressed = false; activeId = null; moved = false; suppressClick = false;
-        restTilt();
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function easeInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function animate(dur, fn) {
+      return new Promise(function (resolve) {
+        if (reduce || document.hidden) { fn(1); resolve(); return; }
+        var t0 = performance.now();
+        (function step(now) {
+          var t = clamp01((now - t0) / dur);
+          fn(easeInOut(t));
+          if (t < 1) window.requestAnimationFrame(step); else resolve();
+        })(t0);
       });
     }
+    function playVideo(v) {
+      if (!v || reduce) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
 
-    setFlip(false, false);
+    /* -------- 画布：整段尺寸 = 关于板块尺寸（相对坐标，滚动不跳动） -------- */
+    function drawCover(c, media) {
+      var mw = media.videoWidth || media.naturalWidth || 0, mh = media.videoHeight || media.naturalHeight || 0;
+      if (!mw || !mh) return;
+      var sc = Math.max(W / mw, H / mh), w = mw * sc, h = mh * sc;
+      c.drawImage(media, (W - w) / 2, (H - h) / 2, w, h);
+    }
+    function shadeGrad(c) {
+      var g = c.createLinearGradient(0, H * .46, 0, H);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(.55, 'rgba(0,0,0,.42)');
+      g.addColorStop(1, 'rgba(0,0,0,.88)');
+      c.fillStyle = g;
+      c.fillRect(0, H * .46, W, H * .54);
+    }
+    function cornerPts(w, h, r, n) {
+      var pts = [], corners = [
+        [w / 2 - r, -h / 2 + r, -Math.PI / 2, 0],
+        [w / 2 - r, h / 2 - r, 0, Math.PI / 2],
+        [-w / 2 + r, h / 2 - r, Math.PI / 2, Math.PI],
+        [-w / 2 + r, -h / 2 + r, Math.PI, Math.PI * 1.5]
+      ];
+      if (r < .5) return [[w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]];
+      for (var ci = 0; ci < 4; ci++) {
+        var c = corners[ci];
+        for (var i = 0; i <= n; i++) {
+          var a = c[2] + (c[3] - c[2]) * i / n;
+          pts.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]);
+        }
+      }
+      return pts;
+    }
+    function traceMask(cx, cy, w, h, r, rx, ry) {
+      var pts = cornerPts(w, h, r, 18), F = 850;
+      var ax = rx * Math.PI / 180, ay = ry * Math.PI / 180;
+      var ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay);
+      ctx.beginPath();
+      for (var i = 0; i < pts.length; i++) {
+        var x = pts[i][0], y = pts[i][1];
+        var xx = x * cb, yy = y * ca, z = x * sb - y * sa;
+        var p = F / (F + z);
+        var qx = cx + xx * p, qy = cy + yy * p;
+        if (i) ctx.lineTo(qx, qy); else ctx.moveTo(qx, qy);
+      }
+      ctx.closePath();
+    }
+    var draws = 0;
+    function drawFrame() {
+      draws++;
+      ctx.clearRect(0, 0, W, H);
+      if (hasFrozen && canvasAlpha > 0.001) {           /* 转场末帧的冻结画面（提交后淡出，露出真实的循环背景视频） */
+        ctx.save();
+        ctx.globalAlpha = canvasAlpha;
+        ctx.drawImage(scene, 0, 0, scene.width, scene.height, 0, 0, W, H);
+        shadeGrad(ctx);
+        ctx.restore();
+      }
+      var s = STOPS[current];
+      var pv = transitionActive ? transition : (s.portalImage ? portalImage : portalVideo);
+      var rect = portalBtn.getBoundingClientRect(), br = ap.getBoundingClientRect();
+      var px = rect.left - br.left + rect.width / 2, py = rect.top - br.top + rect.height / 2;
+      var e = expansion;
+      var cx = px + (W / 2 - px) * e, cy = py + (H / 2 - py) * e;
+      var bw = rect.width + (W - rect.width) * e, bh = rect.height + (H - rect.height) * e;
+      var sc = e ? 1 : maskScale;
+      var w = bw * sc, h = bh * sc;
+      if (w < 1.5 || h < 1.5) return;
+      var rad = 96 * (1 - e) * Math.min(1, sc);
+      var rx = rotX * (1 - e), ry = rotY * (1 - e);
+      traceMask(cx, cy, w, h, rad, rx, ry);
+      if (e < .02 && sc > .05) {                        /* 门户的柔和投影，让窗口浮在画面上 */
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,.55)';
+        ctx.shadowBlur = 64 * Math.min(1, sc);
+        ctx.shadowOffsetY = 26 * Math.min(1, sc);
+        ctx.fillStyle = 'rgba(6,5,5,.72)';
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, W, H);
+      drawCover(ctx, pv);
+      if (transitionActive) shadeGrad(ctx);
+      if (!transitionActive && e < .02 && glare > .01) {  /* 跟随指针的高光 */
+        var gx = cx + (ptrX - .5) * w * .95, gy = cy + (ptrY - .5) * h * .95;
+        var gr = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * .8);
+        gr.addColorStop(0, 'rgba(255,255,255,' + (0.17 * glare).toFixed(3) + ')');
+        gr.addColorStop(.55, 'rgba(255,255,255,' + (0.035 * glare).toFixed(3) + ')');
+        gr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gr;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+      if (e < .02 && sc > .08) {                         /* 1px 细描边 */
+        ctx.save();
+        ctx.globalAlpha = 0.42 * Math.min(1, (sc - .08) / .5);
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    function sizeCanvas() {
+      var r = ap.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (hasFrozen) hasFrozen = false;
+      scene.width = canvas.width;
+      scene.height = canvas.height;
+      sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (!running) drawFrame();
+    }
+
+    /* -------- 主循环：240Hz 屏上按 ~60fps 节流，缓动全部按 dt 指数积分 -------- */
+    var FRAME_MIN = 1000 / 72;
+    function tick(now) {
+      if (!running) return;
+      raf = window.requestAnimationFrame(tick);
+      var dt = lastT ? now - lastT : 16.7;
+      if (dt < FRAME_MIN - 1.5) return;
+      lastT = now;
+      if (dt > 64) dt = 64;
+      var kr = 1 - Math.exp(-dt / 120);
+      rotX += (targetX - rotX) * kr;
+      rotY += (targetY - rotY) * kr;
+      glare += (glareT - glare) * (1 - Math.exp(-dt / 170));
+      drawFrame();
+    }
+    function startLoop() {
+      if (running || reduce) return;
+      running = true;
+      lastT = 0;
+      raf = window.requestAnimationFrame(tick);
+    }
+    function stopLoop() {
+      running = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    /* -------- 媒体：背景视频、门户里的“下一站” -------- */
+    function prime() {
+      if (primed) return;
+      primed = true;
+      for (var k in bgV) {
+        var v = bgV[k];
+        if (!v) continue;
+        v.muted = true; v.loop = true; v.playsInline = true;
+        try { v.preload = 'auto'; v.load(); } catch (err) {}
+      }
+    }
+    function ensureBg(stop, restart) {
+      var v = bgV[stop];
+      if (!v || reduce) return;
+      if (restart) { try { v.currentTime = 0; } catch (err) {} }
+      playVideo(v);
+    }
+    function pauseAll() {
+      for (var k in bgV) { if (bgV[k] && !bgV[k].paused) bgV[k].pause(); }
+      if (!portalVideo.paused) portalVideo.pause();
+      if (!transition.paused && !busy) transition.pause();
+    }
+    function syncPortalMedia(stop, forcePlay) {
+      var s = STOPS[stop];
+      if (reduce) {
+        if (!portalVideo.paused) portalVideo.pause();
+        if (portalImage.getAttribute('src') !== DIR + s.still) portalImage.src = DIR + s.still;
+        return;
+      }
+      if (s.portalImage) {
+        if (!portalVideo.paused) portalVideo.pause();
+        if (portalImage.getAttribute('src') !== DIR + s.portalImage) portalImage.src = DIR + s.portalImage;
+        return;
+      }
+      if (portalImage.hasAttribute('src')) portalImage.removeAttribute('src');
+      if (portalSrc !== s.portalVideo) {
+        portalSrc = s.portalVideo;
+        portalVideo.src = DIR + s.portalVideo;
+        portalVideo.load();
+      }
+      try { portalVideo.currentTime = 0; } catch (err) {}
+      if (forcePlay) playVideo(portalVideo);
+    }
+
+    /* -------- 渲染一个篇章 -------- */
+    function render(stop) {
+      var s = STOPS[stop];
+      ap.setAttribute('data-stop', stop);
+      elNo.textContent = s.no;
+      elCn.textContent = s.cn;
+      elTag.innerHTML = s.tagline;
+      elWord.textContent = s.word;
+      var html = '';
+      for (var i = 0; i < s.facts.length; i++) {
+        html += '<div class="ap-fact"><dt>' + s.facts[i][0] + '<i>' + s.facts[i][1] + '</i></dt><dd>' + s.facts[i][2] + '</dd></div>';
+      }
+      elFacts.innerHTML = html;
+      elNextNo.textContent = s.nextNo;
+      elNextName.textContent = s.nextName;
+      elNextCn.textContent = s.nextCn;
+      portalBtn.setAttribute('aria-label', '穿越到下一站：' + s.nextName + ' · ' + s.nextCn);
+      for (var k = 0; k < stopBtns.length; k++) {
+        var on = stopBtns[k].getAttribute('data-go') === stop;
+        stopBtns[k].classList.toggle('is-active', on);
+        if (on) stopBtns[k].setAttribute('aria-current', 'true'); else stopBtns[k].removeAttribute('aria-current');
+      }
+      for (var key in bgV) {
+        if (!bgV[key]) continue;
+        bgV[key].classList.toggle('is-on', key === stop);
+        if (key !== stop && !bgV[key].paused && !busy) bgV[key].pause();
+      }
+      syncPortalMedia(stop, visible && !hidden && !busy);
+    }
+    function contentIn() {
+      ap.classList.remove('is-entering');
+      void ap.offsetWidth;
+      ap.classList.add('is-entering');
+    }
+    function freezeFrame() {
+      sctx.setTransform(1, 0, 0, 1, 0, 0);
+      sctx.clearRect(0, 0, scene.width, scene.height);
+      sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      drawCover(sctx, transition);
+    }
+    function revealMask() {
+      maskScale = 0;
+      return animate(1100, function (t) { maskScale = t; });
+    }
+
+    /* -------- 穿越：门户放大到全屏 → 转场片播完 → 冻结末帧 → 切换星球 → 门户重新张开 -------- */
+    function travel(target) {
+      if (!target || target === current || !STOPS[target]) return;
+      if (reduce) { commitInstant(target); return; }
+      if (busy) return;
+      busy = true;
+      var to = target;
+      targetX = 0; targetY = 0; glareT = 0;
+      ap.classList.add('is-traveling');
+      if (!portalVideo.paused) portalVideo.pause();
+      try { transition.pause(); } catch (err) {}
+      transition.src = DIR + STOPS[to].video;
+      transition.loop = false;
+      transition.load();
+      try { transition.currentTime = 0; transition.playbackRate = 1.3; } catch (err) {}
+      var began = false;
+      var guard = window.setTimeout(function () { begin(); }, 1200);
+      function begin() {
+        if (began) return;
+        began = true;
+        window.clearTimeout(guard);
+        transitionActive = true;
+        expansion = 0; maskScale = 1; canvasAlpha = 1;
+        ensureBg(to, true);
+        try { transition.playbackRate = 1.3; } catch (err) {}
+        playVideo(transition);
+        animate(1050, function (t) { expansion = t; }).then(waitEnded).then(function () {
+          if (transition.videoWidth) { freezeFrame(); hasFrozen = true; } else { hasFrozen = false; }
+          current = to;
+          render(to);
+          ensureBg(to, false);
+          return new Promise(function (res) { window.requestAnimationFrame(function () { window.requestAnimationFrame(res); }); });
+        }).then(function () {
+          transitionActive = false; expansion = 0; maskScale = 0; canvasAlpha = 1;
+          ap.classList.remove('is-traveling');
+          contentIn();
+          return revealMask();
+        }).then(function () {
+          return animate(900, function (t) { canvasAlpha = 1 - t; });
+        }).then(function () {
+          canvasAlpha = 1; hasFrozen = false;
+          try { transition.pause(); transition.removeAttribute('src'); transition.load(); } catch (err) {}
+          busy = false;
+          for (var kk in bgV) { if (bgV[kk] && kk !== current && !bgV[kk].paused) bgV[kk].pause(); }
+          if (visible && !hidden) { startLoop(); ensureBg(current, false); syncPortalMedia(current, true); }
+        });
+      }
+      function waitEnded() {
+        return new Promise(function (resolve) {
+          var done = false;
+          function fin() { if (done) return; done = true; resolve(); }
+          if (transition.ended) { fin(); return; }
+          transition.addEventListener('ended', fin, { once: true });
+          transition.addEventListener('error', fin, { once: true });
+          var dur = (isFinite(transition.duration) && transition.duration) ? transition.duration : 6;
+          var remain = Math.max(0, dur - (transition.currentTime || 0)) / (transition.playbackRate || 1);
+          window.setTimeout(fin, remain * 1000 + 700);
+        });
+      }
+      function onReady() { if (!began) { window.clearTimeout(guard); begin(); } }
+      transition.addEventListener('loadeddata', onReady, { once: true });
+      transition.addEventListener('canplaythrough', onReady, { once: true });
+      transition.addEventListener('error', onReady, { once: true });
+    }
+    function commitInstant(to) {
+      current = to;
+      hasFrozen = false; transitionActive = false; expansion = 0; maskScale = 1; canvasAlpha = 1;
+      rotX = rotY = targetX = targetY = 0; glare = glareT = 0;
+      render(to);
+      contentIn();
+      drawFrame();
+    }
+
+    /* -------- 进场（首次滚到 42% 可见时）：门户从中心张开 + 文字逐条升起 -------- */
+    function intro() {
+      if (introStarted) return;
+      introStarted = true;
+      ap.classList.add('is-ready');
+      contentIn();
+      if (!reduce) revealMask(); else { maskScale = 1; drawFrame(); }
+    }
+
+    /* -------- 指针视差：整个板块内移动鼠标，门户按 3D 投影倾斜 -------- */
+    ap.addEventListener('pointermove', function (e) {
+      if (reduce || e.pointerType === 'touch') return;
+      var r = ap.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      ptrX = clamp01((e.clientX - r.left) / r.width);
+      ptrY = clamp01((e.clientY - r.top) / r.height);
+      if (busy) return;
+      targetY = (ptrX - .5) * 36;
+      targetX = (ptrY - .5) * -30;
+      glareT = 1;
+    }, { passive: true });
+    ap.addEventListener('pointerleave', function () { targetX = 0; targetY = 0; glareT = 0; });
+    ap.addEventListener('pointercancel', function () { targetX = 0; targetY = 0; glareT = 0; });
+
+    portalBtn.addEventListener('click', function () { travel(STOPS[current].next); });
+    for (var b = 0; b < stopBtns.length; b++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { travel(btn.getAttribute('data-go')); });
+      })(stopBtns[b]);
+    }
+
+    /* -------- 进出视口：进入才加载/播放，离开就停（省电、省解码） -------- */
+    function wake() {
+      if (!visible || hidden) return;
+      prime();
+      if (reduce) return;
+      startLoop();
+      ensureBg(current, false);
+      syncPortalMedia(current, true);
+    }
+    function sleep() {
+      stopLoop();
+      pauseAll();
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var en = entries[0];
+        if (en.isIntersecting) {
+          visible = true;
+          wake();
+          if (en.intersectionRatio >= .42) intro();
+        } else {
+          visible = false;
+          sleep();
+        }
+      }, { threshold: [0, .42, .75] }).observe(ap);
+    } else {
+      visible = true;
+      wake();
+      intro();
+    }
+    document.addEventListener('visibilitychange', function () {
+      hidden = document.hidden;
+      if (hidden) sleep(); else wake();
+    });
+    window.addEventListener('resize', sizeCanvas, { passive: true });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { sizeCanvas(); }).observe(ap);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { sizeCanvas(); }).catch(function () {});
+    }
+    window.__ap = {
+      state: function () {
+        return { stop: current, busy: busy, rotX: rotX, rotY: rotY, maskScale: maskScale, expansion: expansion, canvasAlpha: canvasAlpha,
+          hasFrozen: hasFrozen, running: running, reduce: reduce, intro: introStarted, visible: visible, draws: draws, w: W, h: H };
+      },
+      go: travel
+    };
+    sizeCanvas();
+    render(current);
+    if (reduce) drawFrame();
   }
 
-  /* ---------- Boot ---------- */
-  initAboutCard();
-  initAboutVideo();
+    /* ---------- Boot ---------- */
+  initAboutPlanet();
   initDomeGallery();
   initBento();
   initVideo();

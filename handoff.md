@@ -7,7 +7,7 @@
 | `index.html` | 首页全部内容与样式、脚本 | 可以，但注意内联贴图很长，别整段覆盖 |
 | `index01–06.html` | 六组作品详情页 | 可以，纯静态 |
 | `images/` | 插画与项目配图 | 换图保持同名即可 |
-| `other/video/` | 首屏与关于区的背景视频、poster | 换视频注意保留 `poster.jpg` |
+| `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg` | 换视频注意保留同名 poster |
 | `other/avatar/` | 3D 头像四套表情贴图 | 尺寸需保持 2048×2048 |
 
 ## 二、常见改动
@@ -59,10 +59,25 @@
 - 想调手感：改 `patch_wg_smooth.py` 里 `NEW_LOOP` 的 `TAU_*` / `IDLE_FPS` 后重跑脚本。想回到旧版：`git checkout 9ac944d -- index.html`，或从 `portfolio/_backup/index-before-wg-smooth.html`、`index-src-before-wg-smooth.html` 还原。
 - 验收脚本：`Temp\test_wg_smooth.py`（14 项：离屏不画 / 空闲 40fps / 指针移动满帧 / 停住回落 / 点星开面板 / Esc / 快甩惯性约 73° 并按指数衰减 / 停稳 / 慢拖不甩 / 结束回 40fps / 滚走停 / 滚回继续 / 无报错）、`Temp\test_wg_hz.py`（240Hz vs 强制 60Hz 收拢时间对照）、`Temp\shot_wg_final.py`（桌面 / 移动端 / reduce 截图与检查）。
 
+## 二·补4 调「关于板块 · 行星门户（Planet Portal）」
+
+- 整个「关于」板块已换成 Planet Jumping 体验：整屏视频地貌背景（火星 / 地球 / 金星）+ 中央圆角「门户」+ 左下巨型英文单词 + 左上站点列表 + 右下事实表；点门户或左侧列表按 01 Mars → 02 Earth → 03 Venus → 01 循环穿越。旧的双面档案卡与霓虹街景背景（`about-bg.mp4` / `about-bg-mobile.mp4` / `about-bg-poster.jpg`）已删除，原文件留在 `portfolio/_backup/about-bg-old/`。
+- 源文件（唯一真源）：`portfolio/tools/about_planet.css`、`about_planet.html`、`about_planet.js`（含 `__DIR__` 占位）。改完跑 `python portfolio/tools/patch_about_planet.py`，脚本幂等，一次同时重写源工程 `portfolio/index.src.html`（资源路径 `assets/video/…`）与部署包 `Desktop/assignment5/index.html`（`other/video/…`）：整段替换 CSS（`/* ---------- About … */` 到 `/* ---------- Work ---------- */`）、`<section id="about">` HTML、JS 里的 `initAboutPlanet()`，并清掉媒体查询里旧的 about/profile/pc 规则。**不要直接改 HTML 里的副本。**
+- 素材（`other/video/` 与 `portfolio/assets/video/` 各一份，H.264 yuv420p 1600×900 无音轨，rm 约 0.6 / 1.7 / 1.8MB）：`about-planet-mars.mp4`（火星平原日落）、`about-planet-earth.mp4`（太空地球 → 云层 → 草原日落）、`about-planet-venus.mp4`（熔岩行星 → 隧道 → 火山地表）、`about-planet-orbit.jpg`（金星状态的门户静帧）、三张 `-poster.jpg`（`reduce` 与占位背景）。门户复用：Mars 状态的门户播 earth 视频、Earth 状态播 venus 视频、Venus 状态显示 orbit.jpg；Venus → Mars 的转场复用 mars 视频。
+- 文案结构在 `about_planet.js` 顶部的 `STOPS`：三站各含 `no / word / zh / tagline / facts[[k, en, v], …] / next`；改文案只动这里。
+- 画面：`#apCanvas` 用 Canvas2D 每帧重画门户——四个圆角各 18 段折线做 3D 投影（persp 850），随指针倾斜（`pointermove`：`targetY=(x/w-.5)·37.4`、`targetX=(y/h-.5)·-33`，`rot += (target-rot)·(1-exp(-dt/120))`），带投影阴影、跟随指针的径向高光、1px 细描边；门户里以 cover 方式画 `#apPortalVideo` / `#apPortalImage` / `#apTransition`（三个 1px 隐藏元素）。循环按 `FRAME_MIN=1000/72` 节流到 ~60fps，240Hz 屏不空转。
+- 转场 `travel(to)`：`is-traveling` → 转场视频 `playbackRate 1.3` → 门户 `expansion` 0→1（1050ms）→ 转场播完 → 把末帧 `drawImage` 冻结到隐藏 `scene` 画布（`hasFrozen`）→ 切 state 重绘 → 内容 `is-entering` 升场 + `revealMask`（`maskScale` 0→1，1100ms）→ 冻结帧 900ms 淡出露出真实循环背景 → 暂停非当前背景视频，`busy=false`（转场期间点击被忽略）。
+- 生命周期：`IntersectionObserver`（0 / .42 / .75）——可见即 `prime()` 预加载三个视频并起循环，露出 42% 触发进场动画；离屏与 `visibilitychange` 隐藏时停循环、暂停全部视频。`ResizeObserver` + `window.resize` + `fonts.ready` 都会 `sizeCanvas()`。
+- `prefers-reduced-motion`：加 `is-reduce`，CSS 隐藏视频改用海报背景，不启循环、不倾斜，点门户 `commitInstant()` 直接切站，门户媒体改用静态图。
+- 响应式：>1180 行 20px、≤1180 `clamp(96px,19vw,250px)`；`≤900` 切竖向堆叠（隐藏列表、门户居中在上、文案与事实表在下）；`≤600` 移动端字号；`(max-height:700px) and (min-width:901px)` 矮屏压缩。
+- 调试：控制台 `__ap.state()` 看 `stop / busy / rotX / rotY / maskScale / expansion / canvasAlpha / hasFrozen / running / reduce / introStarted / visible / draws`，`__ap.go('venus')` 直接切站。
+- 验收脚本（`Temp\`）：`test_ap.py`（离屏不启动 / 进场 / 满屏 / 画布像素 / 帧率 / 视差方向 / 点击转场 / 到达各站 / 列表直达 / 回环 / 离屏暂停恢复 / reduced-motion）、`shot_ap.py W H TAG`（1600×900 主流程截图）、`shot_ap_resp.py`（多视口截图与量尺）、`sc2.py`（内联脚本语法检查）。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
 需要回到改版前，把 `.bak` 改回原名即可。
+关于板块改版前：`portfolio/_backup/index-before-planet.html`、`index-src-before-planet.html`；旧背景视频在 `portfolio/_backup/about-bg-old/`。
 
 ## 四、当前已知待办
 
