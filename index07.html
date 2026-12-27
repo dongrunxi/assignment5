@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 霓虹雨夜 NEON RAIN：玻璃缸里的赛博雨夜｜董润曦 · 作品集</title>
+<style>
+  :root{--red:#ff5744;--cream:#f3ece0;--bg:#0b090a;--line:rgba(243,236,224,.14);
+    --serif:"Noto Serif SC","Songti SC",serif;--mono:"Space Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--cream);font-family:var(--serif);
+    min-height:100vh;padding:0 0 96px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{width:min(100% - clamp(32px,7vw,128px),900px);margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:26px 0 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+  header a{color:rgba(243,236,224,.66);text-decoration:none}
+  header a:hover{color:var(--red)}
+  .kicker{margin-top:56px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--red)}
+  h1{font-size:clamp(30px,4.6vw,48px);font-weight:400;letter-spacing:.02em;margin:16px 0 10px;line-height:1.25}
+  .sub{color:rgba(243,236,224,.62);font-size:16px;max-width:46em}
+  .meta{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(243,236,224,.4)}
+  .desc{margin-top:34px;font-size:16px;color:rgba(243,236,224,.8);max-width:44em}
+  ul.points{margin:26px 0 0;padding:0;list-style:none;max-width:44em}
+  ul.points li{position:relative;padding-left:20px;margin-bottom:10px;color:rgba(243,236,224,.72);font-size:15px}
+  ul.points li::before{content:"—";position:absolute;left:0;color:var(--red);opacity:.8}
+  .stats{display:flex;flex-wrap:wrap;gap:44px;margin:42px 0 0;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats div{min-width:96px}
+  .stats b{display:block;font-size:32px;font-weight:400;letter-spacing:.01em}
+  .stats span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:rgba(243,236,224,.4)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+  .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(243,236,224,.6);
+    border:1px solid var(--line);padding:5px 10px}
+  .foot{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+  .foot a{color:var(--cream);text-decoration:none;border:1px solid rgba(243,236,224,.22);padding:10px 16px;transition:.3s}
+  .foot a:hover{background:var(--red);border-color:var(--red);color:#150a08}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="index.html">← 董润曦 · 个人作品集</a><span>07 / 07</span></header>
+  <p class="kicker">07 / THREE.JS WORLD</p>
+  <h1>霓虹雨夜 NEON RAIN</h1>
+  <p class="sub">把一整座赛博朋克雨夜城市，封进桌上的玻璃观赏缸</p>
+  <p class="meta">Three.js · WebGL 2　·　2026 · 自主实验</p>
+  <p class="desc">用 Three.js 实时生成的雨夜城市：湿路面实时镜像、层叠霓虹招牌、悬浮的全息鲸鱼、穿城的磁浮列车与 GPU 雨丝。现在它整座被封进工作室桌面上 472 × 608 × 185 mm 的玻璃观赏缸里——滚轮推到底就能穿过缸壁落回街景，台灯、显示器、键盘、马克杯和盆栽都能点。建筑、贴图与人物全部由代码现场生成，没有一张外部素材。</p>
+  <ul class="points">
+    <li>100% 程序化：建筑、招牌贴图、行人与雨雾全部由 Canvas 与着色器现场生成，没有外部模型、贴图或网络依赖，离线双击 index.html 即可运行</li>
+    <li>玻璃缸与工作室：2K 程序化粗糙度 / 法线、Fresnel 掠射透明度、世界空间 UV 与底部硅胶密封条；胡桃木底座带黄铜包边和铭牌，缸外是台灯、显示器、机械键盘与一整面雨窗</li>
+    <li>交互与三时段：台灯、显示器、键盘背光、马克杯热气、盆栽与速写本可点（速写本直接跳到本站）；夜晚 / 白天 / 黄昏一键切换，缸景 / 街景 / 天际线 / 俯瞰四个机位互相补间</li>
+    <li>物件管理台 Asset Lab：全息鲸鱼、骑手、磁浮列车、主塔、十种招牌等 43 件物体逐件放进玻璃展示盒，可旋转、缩放、看线框、读三角面与材质数，与主场景共用同一套构建工厂</li>
+  </ul>
+  <div class="stats"><div><b>100%</b><span>程序化生成</span></div><div><b>43</b><span>件共享物件</span></div><div><b>3</b><span>个时段切换</span></div></div>
+  <div class="tags"><span>Three.js</span><span>WebGL 2</span><span>PBR 玻璃</span><span>程序化生成</span><span>后期合成</span></div>
+  <div class="foot">
+    <a href="index.html">返回首页</a>
+    <a href="https://dongrunxi.github.io/yuye/" target="_blank" rel="noopener">在线体验 ↗</a>
+    <a href="https://dongrunxi.github.io/yuye/admin.html" target="_blank" rel="noopener">物件管理台 ↗</a>
+    <a href="https://github.com/dongrunxi/yuye" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
+</body>
+</html>

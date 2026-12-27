@@ -5,7 +5,7 @@
 | 文件 | 作用 | 能不能改 |
 | --- | --- | --- |
 | `index.html` | 首页全部内容与样式、脚本 | 可以，但注意内联贴图很长，别整段覆盖 |
-| `index01–06.html` | 六组作品详情页 | 可以，纯静态 |
+| `index01–07.html` | 七组作品详情页 | 可以，纯静态 |
 | `images/` | 插画与项目配图 | 换图保持同名即可 |
 | `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg` | 换视频注意保留同名 poster |
 | `other/avatar/` | 3D 头像四套表情贴图 | 尺寸需保持 2048×2048 |
@@ -73,6 +73,14 @@
 - 调试：控制台 `__ap.state()` 看 `stop / busy / rotX / rotY / maskScale / expansion / canvasAlpha / hasFrozen / running / reduce / introStarted / visible / draws`，`__ap.go('venus')` 直接切站。
 - 验收脚本（`Temp\`）：`test_ap.py`（离屏不启动 / 进场 / 满屏 / 画布像素 / 帧率 / 视差方向 / 点击转场 / 到达各站 / 列表直达 / 回环 / 离屏暂停恢复 / reduced-motion）、`shot_ap.py W H TAG`（1600×900 主流程截图）、`shot_ap_resp.py`（多视口截图与量尺）、`sc2.py`（内联脚本语法检查）。
 
+## 二·补5 加了一组项目《霓虹雨夜 NEON RAIN》（第 07 组）
+
+- 项目本体是独立仓库 [`dongrunxi/yuye`](https://github.com/dongrunxi/yuye)（本地源目录 `D:/deepseek工作/neon-rain-city`，Three.js 0.169 + esbuild，`dist/app.js` 已内联 three，静态托管在 GitHub Pages：`https://dongrunxi.github.io/yuye/`，物件管理台 `…/yuye/admin.html`，43 件物体）。作品集这边只引用链接，不复制它的代码和素材。
+- 作品集的改动由 `portfolio/tools/patch_work_yuye.py` 一次完成（幂等，同时写 `portfolio/index.src.html` 与部署包 `index.html`）：① 在项目星图脚本的 `PROJECTS` 末尾追加第 07 条（`n / kicker / cat / meta / title / sub / desc / points / stats / tags / links / star`）——星点位置 `star: { arm: 3, r: 4.6, off: -0.3 }`，改位置只动这三个数；② 把「六组 → 七组」「06 组作品 → 07 组作品」「06 → 07」等文案与 aria-label 换掉；③ `.wg.is-static .wg-star:nth-child(7)` 无 WebGL 兜底位置；④ `.assign-strip` 末尾追加 `index07.html` 入口。
+- 新增详情页 `Desktop/assignment5/index07.html`（模板同 `index06.html`，4 条要点 + 3 个数字 + 5 个标签 + 返回 / 在线体验 / 物件管理台 / GitHub 四个按钮）；同时把 `index01–06.html` 页眉的 `0X / 06` 改成 `0X / 07`。
+- `PROJECTS` 的长度是动态的（星点 DOM、编号按钮、计数、上一组 / 下一组都按数组走），再加第 08 组照抄第 07 条即可，只需要记得补 nth-child(8) 兜底和详情页。
+- 验收：`Temp/test_wg7.py`（本地 8134：7 星 / 7 编号 / `07 / 07 组作品` / 抽屉标题与三条链接 / 下一组回绕到 01 / 390 宽无横向溢出 / index07 页眉 07 / 07）、`Temp/shot_yuye.py`（线上 yuye 主场景加载到 `is-ready`、WebGL 2、0 报错、Asset Lab 43 张卡片）。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
@@ -101,3 +109,4 @@
 | 04 《局外人》案卷 | `https://dongrunxi.github.io/assignment4/` | `github.com/dongrunxi/assignment4` |
 | 05 罪与罚 | `https://dongrunxi.github.io/assignment1/` | `github.com/dongrunxi/assignment1` |
 | 06 博客双版本 | `https://dongrunxi.github.io/` / `/assignment2/` | `github.com/dongrunxi` |
+| 07 霓虹雨夜 NEON RAIN | `https://dongrunxi.github.io/yuye/`（物件管理台 `/yuye/admin.html`） | `github.com/dongrunxi/yuye` |
