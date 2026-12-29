@@ -7,7 +7,7 @@
 | `index.html` | 首页全部内容与样式、脚本 | 可以，但注意内联贴图很长，别整段覆盖 |
 | `index01–07.html` | 七组作品详情页 | 可以，纯静态 |
 | `images/` | 插画与项目配图 | 换图保持同名即可 |
-| `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg`；能力板块胶片 `skills-reel.mp4` 与海报 `skills-reel-poster.jpg` | 换视频注意保留同名 poster |
+| `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg`；能力板块胶片 `skills-reel.mp4` 与海报 `skills-reel-poster.jpg`；联系板块《赤脉》背景 `contact-crimson.mp4` 与海报 `contact-crimson-poster.jpg` | 换视频注意保留同名 poster |
 | `other/avatar/` | 3D 头像四套表情贴图 | 尺寸需保持 2048×2048 |
 
 ## 二、常见改动
@@ -20,19 +20,20 @@
 
 **换首屏视频**：替换 `other/video/bg-desktop.mp4` 与 `bg-mobile.mp4`，poster 图同步换。
 
-**调联系板块的夜路背景**：`index.html` 里搜 `uShift`（路面向右偏移，桌面 `-2.90`、移动端 `0.35`）、`uTilt`（移动端俯仰）、`uSpeed`（按压加速）、`uTime`（流速）。路面是双车道双向路：`ISL`（中央隔离带半宽，0.35）、`RW`（路面宽 3.45）、`H`（机位高 1.20）；`u=0.5` 处是双黄线，`u>0.5` 半幅为对向车头灯（`bool cool` 里的青白系），`u<0.5` 半幅为同向尾灯（洋红/红系，和车的尾灯同色）。标线/猫眼道钉/护栏反光钉在同一个片元里程序化绘制，抗锯齿宽度用 `mx / mz`（每像素世界米数）。整段是无依赖的全屏片元着色器（`hyperCanvas`），WebGL 不可用时自动移除画布、回落到纯色底。
+**调联系板块的背景影像**：`index.html` 里搜 `contactBg`（HTML 的 `<video>` 与末尾的播放脚本）、`.contact-bg` / `.contact.is-live .contact-bg`（CSS）、`.contact::before`（遮罩）。换片同名覆盖 `other/video/contact-crimson.mp4` 与 `contact-crimson-poster.jpg` 即可，细节见下面「二·补」。
+
+**调开场字阵**：`index.html` 里搜 `openGlitch`（`<canvas id="openGlitch">` 与 `GLITCH_COLORS` 所在的那段脚本）、`.opening-glitch` / `.opening-vignette`（CSS）。改三色只动 `GLITCH_COLORS` 一行，细节见下面「二·补7」。
 
 **调能力板块的丝线背景**：`index.html` 里搜 `threadsCanvas`。`var lines = isSmall ? 24 : 42`（线条数）、`u_line_width`（线宽，默认 6）、`u_line_blur`（柔化，默认 12）、`uDistance`（0–1 控制铺开范围，1 = 铺满整段高度）、`.skills.is-live .threadsbg{ opacity }`（整体浓淡，桌面 .42 / 移动 .5）、`uColor` 在 `gl.uniform3f(U.color, …)` 里改。垂直分布由片元着色器里的 `float y = mix(0.5, perc, spread) …` 决定，`spread = distance`，把 `distance` 调小线条会收拢成窄带；底部实时淡化由 `mix(1.0, 1.0 - 0.55 * perc, spread)` 控制。
 
-## 二·补 调「联系板块公路赛车」
+## 二·补 调「联系板块 · 《赤脉》视频背景」
 
-- 车的一切视觉参数都在 `car_scene.js` 里（注入后的副本在 HTML 的 `<!-- CAR:BEGIN -->` 之间，改源文件后跑一次注入脚本即可覆盖）。视角是**正后方追车视角**（画车尾，不再画侧视车身）。
-- 局部坐标：宽 `W=1000`、高 `H=640`、地面线 `GY=560`。车身宽 732（x 134–866）、高 406（y 118–524），车顶正中 y=118。
-- 造型：`bodyPath()` 是车尾轮廓真源（车顶 → C 柱 → 后翼子板肩角 → 直腰 → 车底）；`glassPath()` 是梯形后窗；`taillightPath()` 是贯穿式尾灯条（y≈335–383）。自上而下叠的层次：轮胎（`[[150,502],[850,502]]`，只在车身两侧露一点）→ 车身渐变 → 顶部高光带 → 肩部柔光 → 翼子板棱线 → 尾箱折面 → 后窗（渐变 + 斜向天光 + 车内头枕剪影）→ 保险杠面板 + 车牌 → 扩散器 7 片竖鳍 + 双排气 → 鲨鱼鳍天线（`drawBody` 最开头）→ 鸭尾扰流板（尾灯之前）→ 尾灯凹槽 + 光条 + 两端灯组 → 顶部轮廓光。
-- 明暗：车身是垂直渐变（`#4a525c → #0a0b0d`），尾灯自带 `shadowBlur` 红色辉光；轮廓光只沿车顶与上侧边走、向下渐隐。
-- 交互：`pointermove` 只读 `clientX - rect.left`，夹在 `[minX, maxX]`；弹簧 `k=0.09 / damp=0.87`；横向速度映射成车身倾角 `tilt ±0.055rad` + `sin` 微幅浮动。`drawScene()` 里另有接地阴影、尾灯在路面的红光、半透明倒影（`lighter`，`scale(1,-0.24)`）。
-- 版面：桌面车宽 `min(w*0.19, 310)`、地面 `0.815h`、`minX=0.64w`（让开车道中央双黄线，把车停在粉色的同向车道上）、`maxX=0.82w`；移动端车宽 `min(w*0.44, 225)`、地面 `0.705h`、`[0.42w, 0.84w]`。dpr 上限 2，sprite 按 `SS=3` 超采样烘焙。
-- 想调浓淡/大小：改 `measure()` 里的尺寸与地面比例；想换车身颜色：改 `drawBody()` 顶部那条 `createLinearGradient` 的色标。
+- 2026-12-28 改版：联系板块（`#contact`）原先的两层 canvas —— `hyperCanvas`（WebGL 夜路光流着色器）与 `carCanvas`（Canvas2D 公路赛车）——已整段删除（两个 `<canvas>`、CSS `.hypersky` / `.carlayer`、两段 `<script>` 全部移除），换成一支循环视频做背景。想找回旧版：`git checkout 22842e75b5~1 -- index.html`。
+- 现在 HTML 里只有一个视频元素：`<video class="contact-bg" id="contactBg" aria-hidden="true" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture poster="other/video/contact-crimson-poster.jpg" data-src="other/video/contact-crimson.mp4">`。
+- 素材：`other/video/contact-crimson.mp4` 是动画《赤脉 CRIMSON ARTERY》的网页转码版（1080p60 / H.264 / 10.26MB / 无音轨 / CRF 23 / +faststart；原片 33.5MB 在 `D:/deepseek工作/crimson-artery/out/`）；`contact-crimson-poster.jpg`（1600×900，约 109KB）作 poster 与 `reduce` 下的静态画面。换片同名覆盖即可，记得同步换 poster。
+- CSS：`.contact-bg{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:50% 46%; z-index:0; opacity:0; transition:opacity 1.2s var(--ease); pointer-events:none }`，`.contact.is-live .contact-bg{ opacity:1 }`。遮罩 `.contact::before` 左侧更实、右侧透出画面：桌面 `linear-gradient(96deg, rgba(8,7,10,.95) 0%, .86 30%, .42 58%, .10 100%)` 叠一层上下压暗；`≤900px` 换成更亮的四段竖向遮罩（.88 / .48 / .56 / .88）。想调浓淡改这两处渐变即可。
+- 加载与暂停（`index.html` 末尾、`CONTACT` 视频那段 IIFE）：`preload="none"` + `data-src`，`IntersectionObserver`（`rootMargin:'360px 0px'`、`threshold: 0.02`）——首次临近时写入 `src`、`preload='auto'`、`load()` 并 `play()`，给 section 加 `is-live` 淡入；滚出视口移除 `is-live` 并 `pause()`；`visibilitychange` 切后台暂停、回来续播；`prefers-reduced-motion: reduce` 下不自动播放，只显示 poster。调试：控制台 `__contactBg.state()` 返回 `{live, inView, primed, t, d, paused, ready}`。
+- 循环是 10s 硬回跳（片尾广角 → 片头俯冲），没有做交叉淡化。
 
 ## 二·补2 调「数智插画球面画廊（Dome Gallery）」
 
@@ -92,10 +93,23 @@
 - 验收：`Temp/test_reel.py W H TAG`（几何：1600×900 下 section 1268 / reel 900 且 sticky；t=1.2 / 7.5 / 15.5 / 23.5 截图；30s 处 `cur` 0→1 交叉溶化、A 归零暂停、B 播放；滚出视口 paused + is-live 移除、滚回续播；reduced-motion 下 `t=0 paused` 显示海报；0 报错）、`Temp/shot_reel_resp.py`（1920/1440/1280/1024/768/390 六档：reel 始终 [0, vh]、无横向溢出）。调试：控制台 `__reel.state()`。
 - 回滚：`portfolio/_backup/index-before-reel.html`、`index-src-before-reel.html` 为换背景前的两份完整 index（含 Threads 旧版）。
 
+## 二·补7 开场加载幕布 · LetterGlitch 字阵（2026-12-28）
+
+- 开场幕布 `#opening`（`.opening`，计数 `00 → 100`、进度条、幕布上滑 1.05s 收起）的底由原来的 `#0c090b` 纯色 + 竖线纹理，换成全屏 Canvas 字阵 `#openGlitch`，是 React 版 `LetterGlitch` 组件的原生 JS 移植（无依赖）。新增元素：`<canvas class="opening-glitch" id="openGlitch">` 与 `<div class="opening-vignette">`；旧的 `.opening::before` 竖线已删。
+- 脚本位置：`index.html` 里 `<!-- ============ 开场背景：LetterGlitch ============ -->` 那段 `<script>`，在「作品集交互」脚本之前。可调参数都在顶部：
+  - `GLITCH_COLORS = ['#4c0b1d', '#c9184a', '#c084d1']`（酒红 / 绯红 / 紫兰；最初是组件默认的墨绿三色，2026-12-28 晚按用户给的参考图换成现在的红紫三色）；
+  - `GLITCH_SPEED = 50`（毫秒 / 次）、`SMOOTH = true`（颜色逐帧插值，`false` 直接跳色）；
+  - `CHARACTERS`（字库）、`FONT_SIZE = 16`、`CHAR_W = 10`、`CHAR_H = 20`（字格 10×20px，等宽字体）。
+- 机制：按 `.opening` 尺寸 × dpr（上限 2）设画布，列 `ceil(w/10)`、行 `ceil(h/20)` 铺满；每 50ms 随机挑 5% 字符换字、换目标色，颜色以 `progress += 0.05`/帧（约 0.33s）从当前色插值到目标色；每帧重绘整屏 `fillText`。`window.__openingGlitch = { start, stop, running }`。
+- 可读性：`.opening` 底色 `#000`、`overflow:hidden`；`.opening-vignette` 叠三层 —— 外暗角（radial 40%→.80）、左侧压暗（90° .86→.64→.24→.02→0）、上下渐隐（.68 / .72）；`≤760px` 换成单层竖向压暗（.74 / .30 / .20 / .36 / .78），并给 `.opening-word` 加一条从左到右渐隐的暗带（`align-self:stretch` + `padding:7px 10px`）。大字、页眉、页脚、标语都补了深色 `text-shadow`。
+- 生命周期：脚本加载即 `start()`；主脚本 `finishOpening()` 在幕布收起后（有动画时 1120ms 的 `setTimeout` 里，`instant / reduce` 分支立刻）调用 `__openingGlitch.stop()`，`cancelAnimationFrame` 并保留最后一帧，之后不再占用主线程。`prefers-reduced-motion: reduce` 只 `build()+draw()` 一帧静态字阵，随后 `finishOpening(true)` 隐藏幕布。`resize` 防抖 100ms 重建字阵。
+- 回滚：字阵之前的纯色开场 `git checkout 068dfd45af~1 -- index.html`；绿色字阵版 `git checkout 068dfd45af -- index.html`。
+
 ## 三、回滚
 
 原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
 需要回到改版前，把 `.bak` 改回原名即可。
+联系板块《赤脉》之前的赛车公路版：`git checkout 22842e75b5~1 -- index.html`；开场字阵之前的纯色开场：`git checkout 068dfd45af~1 -- index.html`。
 关于板块改版前：`portfolio/_backup/index-before-planet.html`、`index-src-before-planet.html`；旧背景视频在 `portfolio/_backup/about-bg-old/`。
 
 ## 四、当前已知待办
