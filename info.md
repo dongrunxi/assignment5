@@ -24,6 +24,7 @@
 - **视觉讲义**：《局外人》庭审报道的版面讲义、《罪与罚》名著导读
 - **个人博客**：Astro 与 Jekyll 双版本，配 PicGo + GitHub 图床
 - **Three.js 城市**：《霓虹雨夜 NEON RAIN》，独立仓库 yuye
+- **历史地图长卷**：《东坡行迹 · 苏轼的一生》，十二站年表 + 腾讯地图底图 + Q 版漫游，独立仓库 sushi
 
 ## 技能
 
@@ -32,5 +33,5 @@
 ## 作品入口
 
 - 本站首页：`index.html`
-- 详情页：`index01.html` – `index07.html`
+- 详情页：`index01.html` – `index08.html`
 - 代码仓库：https://github.com/dongrunxi

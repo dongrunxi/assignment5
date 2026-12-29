@@ -5,7 +5,7 @@
 | 文件 | 作用 | 能不能改 |
 | --- | --- | --- |
 | `index.html` | 首页全部内容与样式、脚本 | 可以，但注意内联贴图很长，别整段覆盖 |
-| `index01–07.html` | 七组作品详情页 | 可以，纯静态 |
+| `index01–08.html` | 八组作品详情页 | 可以，纯静态 |
 | `images/` | 插画与项目配图 | 换图保持同名即可 |
 | `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg`；能力板块胶片 `skills-reel.mp4` 与海报 `skills-reel-poster.jpg`；联系板块《赤脉》背景 `contact-crimson.mp4` 与海报 `contact-crimson-poster.jpg` | 换视频注意保留同名 poster |
 | `other/avatar/` | 3D 头像（首屏可拉扯软体脸）贴图：`neutral` / `fear` / `pain` / `surprised` 四套表情 + `skin_mask` 皮肤遮罩 | 尺寸需保持 2048×2048；页面里以内联 WebP data URI 使用 |
@@ -51,7 +51,7 @@
   - 放大查看 / 索引按钮 / Esc / 滚动锁 / 离屏停循环 / `reduce`（不跑循环，静态停在 `rot.y = 0` 的居中原位，拖拽无惯性）全部沿用原逻辑；放大视图打开时循环冻结，关闭后若指针还在板块内会继续转到下一幅居中停稳。
 - 验证脚本：`Temp\test_dome.py`（怠速、悬停续转+刹停误差、停稳保持、小移/大移、离开、重进、拖拽+惯性+吸附、点击放大、fps）、`Temp\shot_dome_mobile.py`（390×844 与 `reduce`）、`Temp\shot_dome1.py` / `shot_dome2.py`（截图）。回归用例 `tests/features.py` 已同步为 63 块与新悬停语义。
 
-## 二·补3 调「项目星图（七组作品的 WebGL 银河）」
+## 二·补3 调「项目星图（八组作品的 WebGL 银河）」
 
 - 这段脚本内联在 `index.html` 里（没有单独源文件），锚点是 `var SECTION = document.querySelector('.wg[data-work-galaxy]');`。改动走 `portfolio/tools/patch_wg_smooth.py`（幂等，同时写源工程 `index.src.html` 与部署包 `index.html`，两份的这段脚本完全一致）；改完源工程再跑一次 `python portfolio/tools/build.py` 重建 `portfolio/index.html`。
 - 主循环 `frame(ts)` 里所有时间常数都以「秒」为单位、按 `dt` 做指数逼近（`k = 1 - Math.exp(-dt / TAU)`），60 / 120 / 240Hz 手感一致；旧版是每帧固定 ×0.055，在 240Hz 上等效把时间常数砍成 1/4（实测同一段 11° 视差收拢时间：旧版 240Hz 0.41s / 60Hz 1.47s；新版两边都 ≈ 0.88s）。
@@ -107,10 +107,20 @@
 - 生命周期：脚本加载即 `start()`；主脚本 `finishOpening()` 在幕布收起后（有动画时 1120ms 的 `setTimeout` 里，`instant / reduce` 分支立刻）调用 `__openingGlitch.stop()`，`cancelAnimationFrame` 并保留最后一帧，之后不再占用主线程。`prefers-reduced-motion: reduce` 只 `build()+draw()` 一帧静态字阵，随后 `finishOpening(true)` 隐藏幕布。`resize` 防抖 100ms 重建字阵。
 - 回滚：字阵之前的纯色开场 `git checkout 068dfd45af~1 -- index.html`；绿色字阵版 `git checkout 068dfd45af -- index.html`。
 
+## 二·补8 新增第 08 组项目《东坡行迹 · 苏轼的一生》（2026-12-29）
+
+- 项目本体是独立仓库 [`dongrunxi/sushi`](https://github.com/dongrunxi/sushi)（静态托管 `https://dongrunxi.github.io/sushi/`）：仓库里只有单文件 `index.html`（91KB）、`.nojekyll`、`README.md`。作品集这边只引用链接，不复制它的代码与素材。
+- 作品集的改动全部在 `index.html` 里（这次没有外部脚本，直接改成品，提交 `4d1e4089`）：① 在项目星图脚本的 `PROJECTS` 末尾追加第 08 条（`n / kicker / cat / meta / title / sub / desc / points / stats / tags / links / star`）——星点位置 `star: { arm: 0, r: 6.1, off: 0.36 }`（`arm` 旋臂 0–3、`r` 半径 2.2–7.2、`off` 角度偏移，改位置只动这三个数）；② 七组→八组文案：「2026 · 08 组项目 · 09 幅插画」「八组作品，一条从内容到交互的路。」「项目星图：八组作品」「八颗星分别对应八组作品」「八组作品的星点」「<b>08</b> / 08 组作品」，work 引言里补上「一卷苏轼行迹地图」；③ `.wg.is-static .wg-star:nth-child(8){left:68%;top:28%}` 无 WebGL 兜底位置；④ `.assign-strip` 末尾追加 `index08.html` 入口。
+- 新增详情页 `index08.html`（模板同 `index07.html`：`08 / INTERACTIVE SCROLL`、4 条要点、3 个数字 `12 / 1 / 0`、5 个标签、返回首页 / 在线体验 / GitHub 三个按钮）；同时把 `index01–07.html` 页眉的 `0X / 07` 改成 `0X / 08`。
+- 项目内容（写文案的依据，来自 sushi 仓库 README 与线上页面）：十二站年表 眉山 1037 → 常州 1101（眉山、汴京、凤翔、杭州、密州、徐州、湖州、黄州、登州、惠州、儋州、常州），每站含公元纪年与年号、古今地名、GCJ-02 坐标、事迹与代表名句，数据集中在 `STATIONS` 数组；点朱印或年表 → 地图飞向该地并展开浮层诗笺（年份 / 事迹 / 名句）；「开始漫游」→ Q 版东坡沿朱砂行迹逐站走，每到一站自动弹卡、聚焦、高亮年表；暂停 / 继续 / 重播 / 返回全景；纸色底、朱砂印、卷轴边框、inline SVG；腾讯地图 GL 通过 `window._TMapSecurityConfig` 接入地图代理，SDK 地址不带 key，`file://` 双击时进入纸色兜底。
+- 验收（本地 1440×900 与 390×844）：`wg-chip` / `wg-star` 各 8 个、`wg-bar-count` 为 `08 / 08 组作品`、点 08 打开面板（标题 / 3 条要点 / 3 个数字 / 5 个标签 / 在线体验与 GitHub 两条链接）、上一组 = 07、下一组回绕 01、底部 8 个详情入口、`index08.html` 页眉 `08 / 08`、无横向溢出、0 console error。
+- 再加第 09 组：照第 08 条追加到 `PROJECTS`，补 `.wg.is-static .wg-star:nth-child(9)` 兜底与 `index09.html`，把所有「08 / 八组 / 八颗」文案 +1，并把 `index01–08.html` 页眉改成 `0X / 09`。
+
 ## 三、回滚
 
 本仓库内回滚一律用 git 历史（`index.html` 是单文件成品，CSS / JS 全内联）：
 
+- 第 08 组《东坡行迹》接入之前（七组作品）：`git checkout 3683e34ccd -- index.html index01.html index02.html index03.html index04.html index05.html index06.html index07.html`，再 `git rm index08.html`
 - 联系板块《赤脉》之前的赛车公路版：`git checkout 22842e75b5~1 -- index.html`
 - 开场字阵之前的纯色开场：`git checkout 068dfd45af~1 -- index.html`
 - 开场字阵最初的绿色三色版：`git checkout 068dfd45af -- index.html`
