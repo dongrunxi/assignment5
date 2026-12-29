@@ -8,7 +8,7 @@
 | `index01–07.html` | 七组作品详情页 | 可以，纯静态 |
 | `images/` | 插画与项目配图 | 换图保持同名即可 |
 | `other/video/` | 首屏视频与 poster；关于板块的三段行星视频 `about-planet-*.mp4`、海报 `*-poster.jpg`、门户静帧 `about-planet-orbit.jpg`；能力板块胶片 `skills-reel.mp4` 与海报 `skills-reel-poster.jpg`；联系板块《赤脉》背景 `contact-crimson.mp4` 与海报 `contact-crimson-poster.jpg` | 换视频注意保留同名 poster |
-| `other/avatar/` | 3D 头像四套表情贴图 | 尺寸需保持 2048×2048 |
+| `other/avatar/` | 3D 头像（首屏可拉扯软体脸）贴图：`neutral` / `fear` / `pain` / `surprised` 四套表情 + `skin_mask` 皮肤遮罩 | 尺寸需保持 2048×2048；页面里以内联 WebP data URI 使用 |
 
 ## 二、常见改动
 
@@ -24,7 +24,7 @@
 
 **调开场字阵**：`index.html` 里搜 `openGlitch`（`<canvas id="openGlitch">` 与 `GLITCH_COLORS` 所在的那段脚本）、`.opening-glitch` / `.opening-vignette`（CSS）。改三色只动 `GLITCH_COLORS` 一行，细节见下面「二·补7」。
 
-**调能力板块的丝线背景**：`index.html` 里搜 `threadsCanvas`。`var lines = isSmall ? 24 : 42`（线条数）、`u_line_width`（线宽，默认 6）、`u_line_blur`（柔化，默认 12）、`uDistance`（0–1 控制铺开范围，1 = 铺满整段高度）、`.skills.is-live .threadsbg{ opacity }`（整体浓淡，桌面 .42 / 移动 .5）、`uColor` 在 `gl.uniform3f(U.color, …)` 里改。垂直分布由片元着色器里的 `float y = mix(0.5, perc, spread) …` 决定，`spread = distance`，把 `distance` 调小线条会收拢成窄带；底部实时淡化由 `mix(1.0, 1.0 - 0.55 * perc, spread)` 控制。
+**调能力板块的红幕胶片**：`index.html` 里搜 `skills-reel`（sticky 胶片层、两路 `<video id="reelA">` / `reelB`）与 `__reel`（末尾的播放 / 交叉溶化脚本），CSS 搜 `.skills-reel` / `.skills.is-live`。换片同名覆盖 `other/video/skills-reel.mp4` 与 `skills-reel-poster.jpg`；交叉溶化时长改脚本里的 `FADE`（默认 1.15s）。细节见下面「二·补6」。旧的 Threads 线场（`threadsCanvas`）已删除。
 
 ## 二·补 调「联系板块 · 《赤脉》视频背景」
 
@@ -34,6 +34,8 @@
 - CSS：`.contact-bg{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:50% 46%; z-index:0; opacity:0; transition:opacity 1.2s var(--ease); pointer-events:none }`，`.contact.is-live .contact-bg{ opacity:1 }`。遮罩 `.contact::before` 左侧更实、右侧透出画面：桌面 `linear-gradient(96deg, rgba(8,7,10,.95) 0%, .86 30%, .42 58%, .10 100%)` 叠一层上下压暗；`≤900px` 换成更亮的四段竖向遮罩（.88 / .48 / .56 / .88）。想调浓淡改这两处渐变即可。
 - 加载与暂停（`index.html` 末尾、`CONTACT` 视频那段 IIFE）：`preload="none"` + `data-src`，`IntersectionObserver`（`rootMargin:'360px 0px'`、`threshold: 0.02`）——首次临近时写入 `src`、`preload='auto'`、`load()` 并 `play()`，给 section 加 `is-live` 淡入；滚出视口移除 `is-live` 并 `pause()`；`visibilitychange` 切后台暂停、回来续播；`prefers-reduced-motion: reduce` 下不自动播放，只显示 poster。调试：控制台 `__contactBg.state()` 返回 `{live, inView, primed, t, d, paused, ready}`。
 - 循环是 10s 硬回跳（片尾广角 → 片头俯冲），没有做交叉淡化。
+
+> 说明：下面「二·补2」至「二·补6」保留了迭代当时的源工程路径（`portfolio/tools/…`、`Desktop/assignment5/…`、`Temp\…`、`_backup/…`）。这些目录**不在本仓库**里 —— 仓库只有成品 `index.html`（CSS / JS 全内联）、`index01–07.html` 与素材。要在仓库里改，直接按各节给出的锚点（如 `dome-root`、`SECTION`、`apCanvas`、`skills-reel`）在 `index.html` 里搜索定位；回滚以 git 历史为准（见「三、回滚」）。
 
 ## 二·补2 调「数智插画球面画廊（Dome Gallery）」
 
@@ -49,7 +51,7 @@
   - 放大查看 / 索引按钮 / Esc / 滚动锁 / 离屏停循环 / `reduce`（不跑循环，静态停在 `rot.y = 0` 的居中原位，拖拽无惯性）全部沿用原逻辑；放大视图打开时循环冻结，关闭后若指针还在板块内会继续转到下一幅居中停稳。
 - 验证脚本：`Temp\test_dome.py`（怠速、悬停续转+刹停误差、停稳保持、小移/大移、离开、重进、拖拽+惯性+吸附、点击放大、fps）、`Temp\shot_dome_mobile.py`（390×844 与 `reduce`）、`Temp\shot_dome1.py` / `shot_dome2.py`（截图）。回归用例 `tests/features.py` 已同步为 63 块与新悬停语义。
 
-## 二·补3 调「项目星图（六组作品的 WebGL 银河）」
+## 二·补3 调「项目星图（七组作品的 WebGL 银河）」
 
 - 这段脚本内联在 `index.html` 里（没有单独源文件），锚点是 `var SECTION = document.querySelector('.wg[data-work-galaxy]');`。改动走 `portfolio/tools/patch_wg_smooth.py`（幂等，同时写源工程 `index.src.html` 与部署包 `index.html`，两份的这段脚本完全一致）；改完源工程再跑一次 `python portfolio/tools/build.py` 重建 `portfolio/index.html`。
 - 主循环 `frame(ts)` 里所有时间常数都以「秒」为单位、按 `dt` 做指数逼近（`k = 1 - Math.exp(-dt / TAU)`），60 / 120 / 240Hz 手感一致；旧版是每帧固定 ×0.055，在 240Hz 上等效把时间常数砍成 1/4（实测同一段 11° 视差收拢时间：旧版 240Hz 0.41s / 60Hz 1.47s；新版两边都 ≈ 0.88s）。
@@ -107,10 +109,15 @@
 
 ## 三、回滚
 
-原始工程目录保留备份：`_backup/index.src.html.<时间戳>.bak`、`_backup/index.html.<时间戳>.bak`。
-需要回到改版前，把 `.bak` 改回原名即可。
-联系板块《赤脉》之前的赛车公路版：`git checkout 22842e75b5~1 -- index.html`；开场字阵之前的纯色开场：`git checkout 068dfd45af~1 -- index.html`。
-关于板块改版前：`portfolio/_backup/index-before-planet.html`、`index-src-before-planet.html`；旧背景视频在 `portfolio/_backup/about-bg-old/`。
+本仓库内回滚一律用 git 历史（`index.html` 是单文件成品，CSS / JS 全内联）：
+
+- 联系板块《赤脉》之前的赛车公路版：`git checkout 22842e75b5~1 -- index.html`
+- 开场字阵之前的纯色开场：`git checkout 068dfd45af~1 -- index.html`
+- 开场字阵最初的绿色三色版：`git checkout 068dfd45af -- index.html`
+- 能力板块红幕胶片之前（Threads 线场）：`git checkout 256e2396ed~1 -- index.html`
+- 关于板块行星门户之前：`git checkout 4760897212~1 -- index.html`
+
+迭代当时的本地工作目录另有 `_backup/`、`portfolio/_backup/`（`index-before-planet.html`、`about-bg-old/` 等）和源工程 `portfolio/`，均不在本仓库。
 
 ## 四、当前已知待办
 

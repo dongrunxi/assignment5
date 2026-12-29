@@ -23,6 +23,7 @@
 - **WebGL 实验**：软体大头照，80×80 网格局部变形与弹簧回弹
 - **视觉讲义**：《局外人》庭审报道的版面讲义、《罪与罚》名著导读
 - **个人博客**：Astro 与 Jekyll 双版本，配 PicGo + GitHub 图床
+- **Three.js 城市**：《霓虹雨夜 NEON RAIN》，独立仓库 yuye
 
 ## 技能
 
@@ -31,5 +32,5 @@
 ## 作品入口
 
 - 本站首页：`index.html`
-- 详情页：`index01.html` – `index06.html`
+- 详情页：`index01.html` – `index07.html`
 - 代码仓库：https://github.com/dongrunxi
